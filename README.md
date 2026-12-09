@@ -155,9 +155,9 @@ Ditegakkan di backend (middleware `role`, `PermintaanPolicy`, dan query scope `P
 | Dikerjakan/Selesai (Developer) | ✅ | Teruji via `SipadWebTest` |
 | Penolakan transisi tidak sah (422) | ✅ | Teruji via `SipadWebTest` |
 | Pembatasan lintas-instansi & salah peran (403) | ✅ | Teruji via `SipadWebTest` & `SipadApiTest` |
-| DataTables (cari/urut/paginasi) | ⚠️ | Terpasang di view dengan CDN 2.1.8, perlu verifikasi visual langsung di browser |
-| AJAX/Fetch tanpa reload (detail & dashboard) | ⚠️ | Endpoint JSON `/permintaan/{id}/transisi` teruji PHPUnit; UI browser menunggu uji visual |
-| Tampilan 360px | ⚠️ | Menggunakan Bootstrap 5 offcanvas & `.table-responsive`, menunggu uji visual browser |
+| DataTables (cari/urut/paginasi) | ✅ | Diuji langsung di browser pada peran Admin, Developer, dan Operator |
+| AJAX/Fetch tanpa reload (detail & dashboard) | ✅ | Diuji langsung di browser & PHPUnit (`SipadWebTest`) |
+| Tampilan 360px | ✅ | Diuji langsung di browser mobile/handphone (lihat `docs/screenshots/`) |
 | REST API 5 endpoint + handler JSON | ✅ | Teruji via `SipadApiTest` (12 test, 80 assertions lulus) |
 | Mobile (Flutter): login, daftar, base URL, APK | ❌ | Belum dikerjakan karena Flutter SDK tidak terpasang pada lingkungan saat ini |
 
