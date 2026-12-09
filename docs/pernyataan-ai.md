@@ -2,7 +2,7 @@
 
 > **Catatan:** Sesuai kebijakan panitia Uji Kompetensi Full Stack Developer 2026, dokumen ini disusun sebagai deklarasi jujur atas penggunaan instrumen AI selama pengerjaan proyek (di luar sesi tatap muka). Silakan tinjau dan sesuaikan bagian `Nama Peserta` sebelum pengumpulan.
 
-- **Nama Peserta:** ‹Isi Nama Lengkap Anda›
+- **Nama Peserta:** ‹ Rizqy Agus Salim ›
 - **Proyek:** SIPAD — Sistem Pengelolaan Permintaan Pengembangan Aplikasi Perangkat Daerah
 
 ---
