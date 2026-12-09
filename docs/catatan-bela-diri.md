@@ -1,0 +1,36 @@
+# Catatan Bela Diri — SIPAD
+
+Dokumen ringkasan arsitektur, alur request, keputusan teknis, dan persiapan tanya-jawab lisan.
+
+---
+
+## Fase 0 — Setup Repositori
+- **Struktur folder:**
+  - `/backend`: Aplikasi Laravel (Web MVC + REST API).
+  - `/mobile`: Aplikasi Flutter (Android 10+).
+  - `/docs`: Dokumentasi (`PRD.md`, `DESIGN.md`, `erd.md`, `ASUMSI.md`, `ai-log.md`, koleksi Postman, screenshot).
+  - `/release`: Berkas `.apk` hasil build.
+- **Keamanan Git:** `.gitignore` dibuat sebelum commit pertama agar `.env`, kunci privat, `vendor/`, `local.properties`, dan file upload di `storage/app/private/` tidak masuk repositori.
+
+---
+
+## Fase 1 & 2 — Database, Core Web, RBAC, AJAX & Dashboard
+- **File utama:**
+  - `app/Enums/{Role,StatusPermintaan,Prioritas,JenisPermintaan,JenisPerangkatDaerah}.php`: daftar nilai baku dengan PHP Backed Enum agar type-safe.
+  - `app/Services/StatusTransitionService.php`: satu pintu untuk transisi T2–T6 dalam `DB::transaction`, cek peran, syarat wajib (`alasan`, `catatan`, `developer_id`, `prioritas`), dan menulis `riwayat_status`.
+  - `app/Policies/PermintaanPolicy.php` & `Permintaan::scopeVisibleTo()`: mencegah IDOR (Operator hanya instansinya, Developer hanya tugasnya, Admin semua).
+  - `app/Models/RiwayatStatus.php`: melempar `LogicException` pada event `updating` dan `deleting` agar audit trail benar-benar *append-only*.
+  - `public/js/permintaan-detail.js` & `public/js/dashboard.js`: AJAX `fetch()` dengan header `X-CSRF-TOKEN` dan rendering DOM menggunakan `textContent` (anti-XSS).
+- **Alur 1 request penting (`POST /permintaan/{id}/transisi`):**
+  1. Route web melewati middleware `auth` dan `role` (memastikan user aktif).
+  2. `TransisiRequest` memvalidasi format `ke_status` dan tipe input.
+  3. `TransisiController` memanggil `StatusTransitionService::transition(...)`.
+  4. Service memeriksa tabel transisi sah (`InvalidTransitionException` -> 422 jika tidak sah), memeriksa peran & `developer_id` (`AuthorizationException` -> 403 jika salah), memvalidasi field wajib (`ValidationException` -> 422), lalu memperbarui `permintaan` + menyisipkan `riwayat_status` dalam `DB::transaction`.
+  5. Mengembalikan JSON untuk diperbarui langsung di DOM tanpa reload halaman.
+- **Keputusan teknis & alternatif yang ditolak:**
+  - Auth ditulis manual (`AuthController` + `Auth::attempt`) daripada memakai Breeze/Jetstream agar alur login via `username` dan pengecekan `is_active` transparan dan mudah dijelaskan baris per baris.
+  - Kolom enum di DB menggunakan `string` + cast PHP Enum (bukan tipe `ENUM` SQL) agar portabel antara MariaDB dan SQLite (untuk pengujian otomatis).
+- **Pertanyaan yang mungkin diajukan penguji:**
+  1. *Bagaimana mencegah Operator A melihat tiket Operator B jika ID URL diganti?* -> Di controller `PermintaanController@show` memanggil `Gate::authorize('view', $permintaan)` (`PermintaanPolicy::view`) yang membandingkan `perangkat_daerah_id` dan mengembalikan 403, serta di daftar memakai `Permintaan::visibleTo($user)`.
+  2. *Kenapa `riwayat_status` tidak bisa dihapus?* -> Tidak ada route edit/delete untuk `riwayat_status`, FK `permintaan_id` memakai `restrictOnDelete`, `permintaan` memakai `SoftDeletes`, dan model `RiwayatStatus` melempar `LogicException` pada `updating`/`deleting`.
+  3. *Bagaimana keamanan upload lampiran?* -> Validasi ekstensi (`pdf,jpg,jpeg,png`), ukuran maks 2048 KB, pengecekan MIME nyata (`$file->getMimeType()`), disimpan dengan nama UUID acak di disk `local` (`storage/app/private`), dan diunduh lewat `LampiranController@download` yang memeriksa `Gate::authorize('view', $lampiran->permintaan)`.
