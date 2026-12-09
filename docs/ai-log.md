@@ -36,3 +36,8 @@
 - **Area/berkas:** `mobile/package.json`, `mobile/app.json`, `mobile/App.tsx`, `mobile/src/{core,models,repositories,screens,widgets}/*`, `mobile/android/app/src/main/AndroidManifest.xml`, `mobile/android/build.gradle`, `release/sipad-v1.0.apk`, `docs/ASUMSI.md`, `README.md`.
 - **Bentuk bantuan:** Membangun aplikasi Android React Native (Expo 52, TypeScript) dengan `expo-secure-store`, `@react-native-async-storage/async-storage` untuk Base URL dinamis, layar Login, Daftar Permintaan (4 state + pull-to-refresh + paginasi + filter status), Detail Permintaan, dan mem-build APK rilis (`minSdk 29`, `usesCleartextTraffic="true"`).
 - **Verifikasi peserta:** Menjalankan `npm.cmd run typecheck` (`tsc --noEmit`, 0 error) dan `.\gradlew.bat assembleRelease` (BUILD SUCCESSFUL, output di `release/sipad-v1.0.apk`).
+
+## 2026-12-10 01:58 WIB — Penambahan Dashboard & Bottom Tab Bar (Thumb Zone) di Mobile
+- **Area/berkas:** `mobile/App.tsx`, `mobile/src/screens/{DashboardScreen,ProfileScreen,PermintaanListScreen}.tsx`, `mobile/src/widgets/BottomTabBar.tsx`, `release/sipad-v1.0.apk`.
+- **Bentuk bantuan:** Menambahkan layar Dashboard (kartu ringkasan per status + 5 permintaan terbaru + pull-to-refresh), layar Akun/Profil (pengaturan Alamat Server & tombol Keluar), dan `BottomTabBar` di area *thumb zone* bawah layar.
+- **Verifikasi peserta:** Menjalankan `npm.cmd run typecheck` (0 error) dan `.\gradlew.bat assembleRelease` (`BUILD SUCCESSFUL`, `release/sipad-v1.0.apk`).

@@ -5,13 +5,17 @@ import { setUnauthorizedHandler } from './src/core/apiClient';
 import { TokenStore } from './src/core/secureStore';
 import { PermintaanItem, User } from './src/models/types';
 import { AuthRepository } from './src/repositories/authRepository';
+import { DashboardScreen } from './src/screens/DashboardScreen';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { PermintaanDetailScreen } from './src/screens/PermintaanDetailScreen';
 import { PermintaanListScreen } from './src/screens/PermintaanListScreen';
+import { ProfileScreen } from './src/screens/ProfileScreen';
+import { BottomTabBar, TabKey } from './src/widgets/BottomTabBar';
 
 export default function App() {
   const [booting, setBooting] = useState(true);
   const [user, setUser] = useState<User | null>(null);
+  const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
   const [selectedItem, setSelectedItem] = useState<PermintaanItem | null>(null);
   const [sessionNotice, setSessionNotice] = useState<string | null>(null);
 
@@ -19,6 +23,7 @@ export default function App() {
     setUnauthorizedHandler(() => {
       setUser(null);
       setSelectedItem(null);
+      setActiveTab('dashboard');
       setSessionNotice('Sesi berakhir, silakan masuk lagi.');
     });
 
@@ -42,6 +47,7 @@ export default function App() {
   const handleLogout = async () => {
     await AuthRepository.logout();
     setSelectedItem(null);
+    setActiveTab('dashboard');
     setUser(null);
     setSessionNotice(null);
   };
@@ -63,6 +69,7 @@ export default function App() {
           sessionNotice={sessionNotice}
           onLoginSuccess={(loggedUser) => {
             setSessionNotice(null);
+            setActiveTab('dashboard');
             setUser(loggedUser);
           }}
         />
@@ -82,13 +89,32 @@ export default function App() {
     );
   }
 
+  const permintaanLabel = user.role === 'developer' ? 'Tugas Saya' : 'Permintaan';
+
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: '#F4F7FB' }}>
       <StatusBar style="light" />
-      <PermintaanListScreen
-        user={user}
-        onSelect={(item) => setSelectedItem(item)}
-        onLogout={handleLogout}
+      <View style={{ flex: 1 }}>
+        {activeTab === 'dashboard' ? (
+          <DashboardScreen
+            user={user}
+            onSelect={(item) => setSelectedItem(item)}
+            onGoToList={() => setActiveTab('permintaan')}
+          />
+        ) : activeTab === 'permintaan' ? (
+          <PermintaanListScreen
+            user={user}
+            onSelect={(item) => setSelectedItem(item)}
+          />
+        ) : (
+          <ProfileScreen user={user} onLogout={handleLogout} />
+        )}
+      </View>
+
+      <BottomTabBar
+        activeTab={activeTab}
+        permintaanLabel={permintaanLabel}
+        onChange={(tab) => setActiveTab(tab)}
       />
     </View>
   );

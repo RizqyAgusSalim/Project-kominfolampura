@@ -23,7 +23,6 @@ import { StatusChip } from '../widgets/StatusChip';
 interface Props {
   user: User;
   onSelect: (item: PermintaanItem) => void;
-  onLogout: () => void;
 }
 
 const FILTER_OPTIONS: Array<{ value: StatusPermintaan | ''; label: string }> = [
@@ -36,7 +35,7 @@ const FILTER_OPTIONS: Array<{ value: StatusPermintaan | ''; label: string }> = [
   { value: 'ditolak', label: 'Ditolak' },
 ];
 
-export function PermintaanListScreen({ user, onSelect, onLogout }: Props) {
+export function PermintaanListScreen({ user, onSelect }: Props) {
   const [items, setItems] = useState<PermintaanItem[]>([]);
   const [statusFilter, setStatusFilter] = useState<StatusPermintaan | ''>('');
   const [page, setPage] = useState(1);
@@ -94,14 +93,13 @@ export function PermintaanListScreen({ user, onSelect, onLogout }: Props) {
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
         <View>
-          <Text style={styles.headerTitle}>Permintaan</Text>
+          <Text style={styles.headerTitle}>
+            {user.role === 'developer' ? 'Tugas Saya' : 'Daftar Permintaan'}
+          </Text>
           <Text style={styles.headerSub}>
             {user.name} ({user.role})
           </Text>
         </View>
-        <TouchableOpacity style={styles.logoutBtn} onPress={onLogout}>
-          <Text style={styles.logoutText}>Keluar</Text>
-        </TouchableOpacity>
       </View>
 
       <View style={styles.filterBar}>
