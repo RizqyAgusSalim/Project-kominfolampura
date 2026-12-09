@@ -21,3 +21,8 @@
 - **Area/berkas:** `backend/storage/**/.gitignore`, `README.md`, `docs/pernyataan-ai.md`, `docs/kisi-wawancara.md`.
 - **Bentuk bantuan:** Menjalankan audit keamanan kode & Git, memperbaiki kelengkapan kerangka `backend/storage/` yang terungkap saat *fresh clone test*, mengisi `README.md` dengan hasil nyata, serta menyusun draft `pernyataan-ai.md` dan 30 Q&A `kisi-wawancara.md`.
 - **Verifikasi peserta:** Menjalankan *fresh clone test* (`git clone` ke folder baru, `composer install`, `cp .env.example .env`, `key:generate`, `php artisan test` → 12/12 lulus, 80 assertions).
+
+## 2026-12-09 21:42 WIB — Peningkatan UI Soft & Animasi 3D UX
+- **Area/berkas:** `backend/resources/views/layouts/app.blade.php`, `backend/resources/views/auth/login.blade.php`, `backend/resources/views/dashboard/index.blade.php`, `backend/resources/views/permintaan/{index,show}.blade.php`.
+- **Bentuk bantuan:** Menambahkan Tailwind CSS CDN (`preflight: false` agar tetap kompatibel dengan Bootstrap 5 & DataTables), efek glassmorphism topbar/login, kartu 3D tilt & animasi masuk 3D (`enter3D`) yang menghormati `prefers-reduced-motion`.
+- **Verifikasi peserta:** Menjalankan `php artisan test` (12 passed, 0 failed).

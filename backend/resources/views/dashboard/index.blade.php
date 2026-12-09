@@ -21,32 +21,40 @@
     </div>
 </div>
 
-<div class="row g-2 g-md-3 mb-4">
+<div class="row g-2 g-md-3 mb-4 perspective-wrap">
     @php
         $cards = [
-            ['key' => 'total', 'label' => 'Total', 'color' => '#0B1F44'],
-            ['key' => 'diajukan', 'label' => 'Diajukan', 'color' => '#374151'],
-            ['key' => 'diverifikasi', 'label' => 'Diverifikasi', 'color' => '#1E40AF'],
-            ['key' => 'disetujui', 'label' => 'Disetujui', 'color' => '#3730A3'],
-            ['key' => 'dikerjakan', 'label' => 'Dikerjakan', 'color' => '#92400E'],
-            ['key' => 'selesai', 'label' => 'Selesai', 'color' => '#065F46'],
-            ['key' => 'ditolak', 'label' => 'Ditolak', 'color' => '#991B1B'],
+            ['key' => 'total', 'label' => 'Total', 'color' => '#0B1F44', 'bg' => '#EFF6FF', 'icon' => 'bi-collection'],
+            ['key' => 'diajukan', 'label' => 'Diajukan', 'color' => '#374151', 'bg' => '#F3F4F6', 'icon' => 'bi-send'],
+            ['key' => 'diverifikasi', 'label' => 'Diverifikasi', 'color' => '#1E40AF', 'bg' => '#DBEAFE', 'icon' => 'bi-patch-check'],
+            ['key' => 'disetujui', 'label' => 'Disetujui', 'color' => '#3730A3', 'bg' => '#E0E7FF', 'icon' => 'bi-person-check'],
+            ['key' => 'dikerjakan', 'label' => 'Dikerjakan', 'color' => '#92400E', 'bg' => '#FEF3C7', 'icon' => 'bi-code-slash'],
+            ['key' => 'selesai', 'label' => 'Selesai', 'color' => '#065F46', 'bg' => '#D1FAE5', 'icon' => 'bi-check2-circle'],
+            ['key' => 'ditolak', 'label' => 'Ditolak', 'color' => '#991B1B', 'bg' => '#FEE2E2', 'icon' => 'bi-x-circle'],
         ];
     @endphp
 
-    @foreach ($cards as $card)
+    @foreach ($cards as $idx => $card)
         <div class="col-6 col-md-4 col-xl">
-            <div class="card-sipad p-3 h-100">
-                <div class="small text-muted mb-1">{{ $card['label'] }}</div>
-                <div class="fs-3 fw-bold" style="color: {{ $card['color'] }};" data-stat-key="{{ $card['key'] }}">
-                    {{ $counts[$card['key']] ?? 0 }}
+            <div class="card-sipad card-3d animate-enter-3d p-3 h-100" style="animation-delay: {{ $idx * 45 }}ms;">
+                <div class="card-3d-inner">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small text-muted fw-medium">{{ $card['label'] }}</span>
+                        <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                              style="width: 30px; height: 30px; background-color: {{ $card['bg'] }}; color: {{ $card['color'] }};">
+                            <i class="bi {{ $card['icon'] }} small"></i>
+                        </span>
+                    </div>
+                    <div class="fs-3 fw-bold" style="color: {{ $card['color'] }};" data-stat-key="{{ $card['key'] }}">
+                        {{ $counts[$card['key']] ?? 0 }}
+                    </div>
                 </div>
             </div>
         </div>
     @endforeach
 </div>
 
-<div class="card-sipad p-3">
+<div class="card-sipad animate-enter-3d p-3" style="animation-delay: 240ms;">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="h6 fw-bold mb-0">5 Permintaan Terbaru</h2>
         <a href="{{ route('permintaan.index') }}" class="small text-decoration-none">Lihat semua</a>

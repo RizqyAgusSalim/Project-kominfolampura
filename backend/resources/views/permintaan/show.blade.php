@@ -32,9 +32,9 @@
     </div>
 </div>
 
-<div class="row g-3">
+<div class="row g-3 perspective-wrap">
     <div class="col-12 col-lg-7">
-        <div class="card-sipad p-3 p-md-4 mb-3">
+        <div class="card-sipad animate-enter-3d p-3 p-md-4 mb-3">
             <h2 class="h6 fw-bold mb-3">Informasi Permintaan</h2>
             <dl class="row mb-0 small">
                 <dt class="col-sm-4 text-muted">Perangkat Daerah</dt>
@@ -86,7 +86,8 @@
     </div>
 
     <div class="col-12 col-lg-5">
-        <div class="card-sipad p-3 p-md-4 mb-3"
+        <div class="card-sipad animate-enter-3d p-3 p-md-4 mb-3"
+             style="animation-delay: 80ms;"
              id="detailConfig"
              data-permintaan-id="{{ $permintaan->id }}"
              data-user-role="{{ auth()->user()->role->value }}"

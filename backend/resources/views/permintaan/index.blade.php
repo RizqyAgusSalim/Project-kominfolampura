@@ -15,7 +15,7 @@
     @endif
 </div>
 
-<div class="card-sipad p-3">
+<div class="card-sipad animate-enter-3d p-3">
     <form method="GET" action="{{ route('permintaan.index') }}" class="row g-2 align-items-end mb-3">
         <div class="col-12 col-sm-6 col-md-4">
             <label for="statusFilter" class="form-label small fw-semibold mb-1">Filter Status</label>
