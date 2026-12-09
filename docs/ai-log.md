@@ -31,3 +31,8 @@
 - **Area/berkas:** `backend/app/Http/Controllers/Web/{AuthController,PermintaanController}.php`, `backend/routes/web.php`, `backend/resources/views/auth/login.blade.php`, `backend/resources/views/layouts/app.blade.php`, `backend/resources/views/permintaan/{show,cetak}.blade.php`, `backend/public/js/permintaan-detail.js`, `backend/tests/Feature/SipadWebTest.php`.
 - **Bentuk bantuan:** Menambahkan modal lupa kata sandi & responsivitas mobile pada login, menyelaraskan pagination DataTables di mobile/tablet/desktop, menambahkan notifikasi flash + auto-toast login/logout/CRUD, merapikan detail permintaan & kotak penolakan, serta menambahkan halaman cetak surat permohonan (PDF via `window.print()`).
 - **Verifikasi peserta:** Menjalankan `php artisan test` (13 passed, 0 failed).
+
+## 2026-12-10 00:35 WIB — Fase 4: Mobile (React Native Expo) & Build APK
+- **Area/berkas:** `mobile/package.json`, `mobile/app.json`, `mobile/App.tsx`, `mobile/src/{core,models,repositories,screens,widgets}/*`, `mobile/android/app/src/main/AndroidManifest.xml`, `mobile/android/build.gradle`, `release/sipad-v1.0.apk`, `docs/ASUMSI.md`, `README.md`.
+- **Bentuk bantuan:** Membangun aplikasi Android React Native (Expo 52, TypeScript) dengan `expo-secure-store`, `@react-native-async-storage/async-storage` untuk Base URL dinamis, layar Login, Daftar Permintaan (4 state + pull-to-refresh + paginasi + filter status), Detail Permintaan, dan mem-build APK rilis (`minSdk 29`, `usesCleartextTraffic="true"`).
+- **Verifikasi peserta:** Menjalankan `npm.cmd run typecheck` (`tsc --noEmit`, 0 error) dan `.\gradlew.bat assembleRelease` (BUILD SUCCESSFUL, output di `release/sipad-v1.0.apk`).

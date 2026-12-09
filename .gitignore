@@ -28,16 +28,20 @@ local.properties
 /backend/bootstrap/cache/*.php
 /backend/.phpunit.result.cache
 
-# Mobile (Flutter)
+# Mobile (React Native / Expo / Flutter)
+/mobile/node_modules/
+/mobile/.expo/
 /mobile/.dart_tool/
 /mobile/.packages
 /mobile/build/
 /mobile/.flutter-plugins
 /mobile/.flutter-plugins-dependencies
 /mobile/android/.gradle/
+/mobile/android/.cxx/
+/mobile/android/build/
+/mobile/android/app/build/
+/mobile/android/app/.cxx/
 /mobile/android/captures/
-/mobile/android/gradlew
-/mobile/android/gradlew.bat
 /mobile/android/local.properties
 /mobile/android/key.properties
 /mobile/ios/Pods/

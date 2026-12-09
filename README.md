@@ -14,7 +14,7 @@ Uji Kompetensi Tenaga Ahli Full Stack Developer 2026 — Dinas Komunikasi dan In
 | Autentikasi | Web: Session (`web`) · API: Laravel Sanctum 4.5.0 (Bearer) |
 | Database | MySQL / MariaDB 10.11.19 (XAMPP) |
 | Frontend | HTML5, CSS3, JavaScript, Bootstrap 5.3.3, DataTables 2.1.8, jQuery 3.7.1 (CDN) |
-| Mobile | Belum dibangun (Flutter SDK belum terpasang pada mesin uji) |
+| Mobile | React Native 0.76 (Expo 52, TypeScript) · Android 10+ (`minSdk 29`) |
 | Timezone / Bahasa | Asia/Jakarta (WIB) · Indonesia |
 
 ## 2. Struktur Repositori
@@ -159,10 +159,10 @@ Ditegakkan di backend (middleware `role`, `PermintaanPolicy`, dan query scope `P
 | AJAX/Fetch tanpa reload (detail & dashboard) | ✅ | Diuji langsung di browser & PHPUnit (`SipadWebTest`) |
 | Tampilan 360px | ✅ | Diuji langsung di browser mobile/handphone (lihat `docs/screenshots/`) |
 | REST API 5 endpoint + handler JSON | ✅ | Teruji via `SipadApiTest` (12 test, 80 assertions lulus) |
-| Mobile (Flutter): login, daftar, base URL, APK | ❌ | Belum dikerjakan karena Flutter SDK tidak terpasang pada lingkungan saat ini |
+| Mobile: login, daftar 4 state, base URL, APK | ⚠️ | Kode & APK (`release/sipad-v1.0.apk`, ~76.5 MB) selesai dibangun (`tsc --noEmit` & `assembleRelease` sukses); menunggu uji pasang langsung di perangkat/emulator Android |
 
 **Defect / keterbatasan yang diketahui**
-1. Aplikasi mobile Flutter (`/mobile`) dan file rilis APK (`/release/*.apk`) belum dibangun karena Flutter SDK & Android SDK belum tersedia di komputer pengujian, dan peserta memprioritaskan penyelesaian website terlebih dahulu.
+1. Aplikasi mobile dibangun menggunakan **React Native (Expo)** (bukan Flutter) sesuai keputusan peserta yang dicatat di `docs/ASUMSI.md`, dan APK rilis perlu diuji pasang langsung pada emulator/perangkat Android 10+.
 
 ## 12. Lisensi & Integritas
 Karya individual peserta untuk keperluan uji kompetensi. Penggunaan AI dideklarasikan secara jujur pada [`docs/pernyataan-ai.md`](docs/pernyataan-ai.md).

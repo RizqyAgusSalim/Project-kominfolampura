@@ -10,3 +10,4 @@ Dokumen ini mencatat asumsi yang diambil untuk menyelesaikan ambiguitas kecil pa
 3. **Kode tiket:** Format `REQ-{TAHUN}-{0001}` di-generate otomatis berdasarkan urutan nomor urut pada tahun berjalan (menggunakan query max/count termasuk soft-deleted agar tidak bentrok dengan constraint `UNIQUE` `kode_tiket`).
 4. **Database lokal:** Menggunakan MariaDB 10.11.19 (XAMPP) dengan nama database `sipad`.
 5. **Prioritas pengerjaan:** Website (Laravel MVC + Session Auth + RBAC + DataTables + AJAX + Dashboard) diselesaikan terlebih dahulu secara utuh sebelum bagian Mobile/REST API lanjutan.
+6. **Stack Mobile (`/mobile`):** Atas keputusan peserta, aplikasi mobile Android dibangun menggunakan **React Native (Expo)** dengan `expo-secure-store` (pengganti `flutter_secure_storage`) dan `@react-native-async-storage/async-storage` (pengganti `shared_preferences`), tetap memenuhi target Android 10+ (`minSdkVersion 29`), 4 state layar, pull-to-refresh, dan Base URL dinamis.

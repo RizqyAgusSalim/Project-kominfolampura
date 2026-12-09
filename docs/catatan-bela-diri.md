@@ -45,3 +45,13 @@ Dokumen ringkasan arsitektur, alur request, keputusan teknis, dan persiapan tany
 - **Keamanan API:**
   - Token Sanctum berumur 24 jam (`now()->addHours(24)`), dicabut saat `/api/logout` (`currentAccessToken()->delete()`).
   - Akun nonaktif ditolak saat `/api/login` (403) dan saat mengakses endpoint terproteksi melalui middleware `role`.
+
+---
+
+## Fase 4 — Mobile (React Native / Expo)
+- **File utama:**
+  - `mobile/src/core/secureStore.ts`: menyimpan token Sanctum secara terenkripsi menggunakan `expo-secure-store` (pengganti `flutter_secure_storage`).
+  - `mobile/src/core/configStore.ts`: menyimpan Base URL dinamis di `AsyncStorage` (pengganti `shared_preferences`), dibaca pada setiap request API.
+  - `mobile/src/core/apiClient.ts`: wrapper `fetch()` dengan timeout 15 detik (`AbortController`), header `Authorization: Bearer` & `Accept: application/json`, dan callback otomatis saat menerima `401` untuk menghapus token & kembali ke Login.
+  - `mobile/src/screens/{LoginScreen,PermintaanListScreen,PermintaanDetailScreen}.tsx`: implementasi layar Login (+ modal Alamat Server), Daftar Permintaan (4 state: loading, kosong, galat+coba lagi, data dengan `RefreshControl` & `onEndReached` paginasi), serta Detail + timeline riwayat.
+- **Konfigurasi Android:** `minSdkVersion = 29` (Android 10+) di `mobile/android/build.gradle` dan `android:usesCleartextTraffic="true"` di `AndroidManifest.xml` untuk pengujian HTTP lokal (`10.0.2.2:8000` atau IP LAN).
