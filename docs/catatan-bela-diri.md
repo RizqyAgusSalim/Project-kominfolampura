@@ -34,3 +34,14 @@ Dokumen ringkasan arsitektur, alur request, keputusan teknis, dan persiapan tany
   1. *Bagaimana mencegah Operator A melihat tiket Operator B jika ID URL diganti?* -> Di controller `PermintaanController@show` memanggil `Gate::authorize('view', $permintaan)` (`PermintaanPolicy::view`) yang membandingkan `perangkat_daerah_id` dan mengembalikan 403, serta di daftar memakai `Permintaan::visibleTo($user)`.
   2. *Kenapa `riwayat_status` tidak bisa dihapus?* -> Tidak ada route edit/delete untuk `riwayat_status`, FK `permintaan_id` memakai `restrictOnDelete`, `permintaan` memakai `SoftDeletes`, dan model `RiwayatStatus` melempar `LogicException` pada `updating`/`deleting`.
   3. *Bagaimana keamanan upload lampiran?* -> Validasi ekstensi (`pdf,jpg,jpeg,png`), ukuran maks 2048 KB, pengecekan MIME nyata (`$file->getMimeType()`), disimpan dengan nama UUID acak di disk `local` (`storage/app/private`), dan diunduh lewat `LampiranController@download` yang memeriksa `Gate::authorize('view', $lampiran->permintaan)`.
+
+---
+
+## Fase 3 — REST API (Sanctum)
+- **File utama:**
+  - `app/Helpers/ApiResponse.php`: membakukan seluruh respons sukses, paginasi (`meta`), dan galat (`errors` pada 422).
+  - `app/Http/Resources/{UserResource,PermintaanResource,PermintaanDetailResource}.php`: menyaring field yang dikirim ke klien mobile dan memformat waktu ISO-8601 zona `Asia/Jakarta`.
+  - `bootstrap/app.php`: memaksa `shouldRenderJsonWhen` untuk `api/*` serta menangani `AuthenticationException` (401), `AuthorizationException` (403), `ModelNotFoundException`/`NotFoundHttpException` (404), `ValidationException` (422), dan `Throwable` (500 generik tanpa stack trace).
+- **Keamanan API:**
+  - Token Sanctum berumur 24 jam (`now()->addHours(24)`), dicabut saat `/api/logout` (`currentAccessToken()->delete()`).
+  - Akun nonaktif ditolak saat `/api/login` (403) dan saat mengakses endpoint terproteksi melalui middleware `role`.

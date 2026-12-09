@@ -11,3 +11,8 @@
 - **Area/berkas:** `backend/app/Enums/*`, `backend/database/migrations/*`, `backend/app/Models/*`, `backend/database/seeders/*`, `backend/app/Services/{StatusTransitionService,PermintaanService,LampiranService}.php`, `backend/app/Policies/PermintaanPolicy.php`, `backend/app/Http/Middleware/EnsureRole.php`, `backend/app/Http/Controllers/Web/*`, `backend/resources/views/*`, `backend/public/js/{dashboard,permintaan-detail}.js`, `backend/tests/Feature/SipadWebTest.php`, `docs/erd.md`.
 - **Bentuk bantuan:** Menulis skema DB, seeder konsisten, state machine `StatusTransitionService`, Policy + query scope `visibleTo`, UI Bootstrap 5 responsif 360px, DataTables, AJAX transisi & polling dashboard, serta feature test.
 - **Verifikasi peserta:** Menjalankan `php artisan migrate:fresh --seed` dan `php artisan test` (seluruh test suite lulus).
+
+## 2026-12-09 20:47 WIB — Fase 3: REST API (Sanctum) & Koleksi Postman
+- **Area/berkas:** `backend/routes/api.php`, `backend/bootstrap/app.php`, `backend/app/Helpers/ApiResponse.php`, `backend/app/Http/Resources/{UserResource,PermintaanResource,PermintaanDetailResource}.php`, `backend/app/Http/Controllers/Api/{AuthController,PermintaanController}.php`, `backend/tests/Feature/SipadApiTest.php`, `docs/sipad.postman_collection.json`.
+- **Bentuk bantuan:** Menginstal Sanctum, membuat 5 endpoint API sesuai PRD §6, menyeragamkan respons JSON `{success,message,data,meta}` + exception handler JSON (401/403/404/422/500), koleksi Postman, dan feature test API.
+- **Verifikasi peserta:** Menjalankan `php artisan route:list --path=api` (5 route) dan `php artisan test` (seluruh test Web & API lulus).
