@@ -92,6 +92,23 @@ class PermintaanController extends Controller
         ]);
     }
 
+    public function cetak(Permintaan $permintaan): View
+    {
+        Gate::authorize('view', $permintaan);
+
+        $permintaan->load([
+            'pemohon',
+            'perangkatDaerah',
+            'developer',
+            'riwayatStatus.pengubah',
+            'lampiran',
+        ]);
+
+        return view('permintaan.cetak', [
+            'permintaan' => $permintaan,
+        ]);
+    }
+
     public function edit(Permintaan $permintaan): View
     {
         Gate::authorize('update', $permintaan);

@@ -197,4 +197,27 @@ class SipadWebTest extends TestCase
         $this->expectException(LogicException::class);
         $riwayat->delete();
     }
+
+    public function test_cetak_surat_permohonan_terotorisasi_dan_notifikasi_login_logout(): void
+    {
+        $opDinas = User::where('username', 'operator.dinas')->firstOrFail();
+        $opKec = User::where('username', 'operator.kecamatan')->firstOrFail();
+        $tiketDinas = Permintaan::where('perangkat_daerah_id', $opDinas->perangkat_daerah_id)->firstOrFail();
+
+        $this->post('/login', [
+            'username' => 'operator.dinas',
+            'password' => 'Operator#2026',
+        ])->assertRedirect('/dashboard')->assertSessionHas('success');
+
+        $this->actingAs($opDinas)->get("/permintaan/{$tiketDinas->id}/cetak")
+            ->assertOk()
+            ->assertSee($tiketDinas->kode_tiket);
+
+        $this->actingAs($opKec)->get("/permintaan/{$tiketDinas->id}/cetak")
+            ->assertStatus(403);
+
+        $this->actingAs($opDinas)->post('/logout')
+            ->assertRedirect('/login')
+            ->assertSessionHas('success');
+    }
 }

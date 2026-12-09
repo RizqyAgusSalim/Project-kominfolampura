@@ -58,7 +58,7 @@
 
         riwayatList.forEach((item) => {
             const wrapper = document.createElement('div');
-            wrapper.className = 'border-start border-2 ps-3 position-relative';
+            wrapper.className = 'border-start border-2 border-primary-subtle ps-3 position-relative';
 
             const rowTop = document.createElement('div');
             rowTop.className = 'd-flex flex-wrap align-items-center gap-2 mb-1';
@@ -85,7 +85,7 @@
 
             if (item.catatan) {
                 const catDiv = document.createElement('div');
-                catDiv.className = 'small mt-1';
+                catDiv.className = 'small mt-1 bg-light rounded-2 p-2 border';
                 catDiv.textContent = item.catatan;
                 wrapper.appendChild(catDiv);
             }

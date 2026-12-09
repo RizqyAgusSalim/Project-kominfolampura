@@ -30,6 +30,7 @@ Route::middleware(['auth', 'role'])->group(function () {
     });
 
     Route::get('/permintaan/{permintaan}', [PermintaanController::class, 'show'])->name('permintaan.show');
+    Route::get('/permintaan/{permintaan}/cetak', [PermintaanController::class, 'cetak'])->name('permintaan.cetak');
     Route::get('/permintaan/{permintaan}/edit', [PermintaanController::class, 'edit'])->name('permintaan.edit');
     Route::put('/permintaan/{permintaan}', [PermintaanController::class, 'update'])->name('permintaan.update');
     Route::delete('/permintaan/{permintaan}', [PermintaanController::class, 'destroy'])->name('permintaan.destroy');

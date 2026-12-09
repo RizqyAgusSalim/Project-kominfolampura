@@ -139,6 +139,38 @@
             font-weight: 600;
             border-radius: 999px;
         }
+        /* Penyelarasan DataTables Pagination pada Mobile, Tablet, dan Desktop */
+        .dt-container .row {
+            align-items: center;
+            row-gap: 0.75rem;
+        }
+        .dt-container .dt-paging nav,
+        .dt-container .dt-paging ul.pagination {
+            margin-bottom: 0 !important;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+        @media (max-width: 767.98px) {
+            .dt-container .dt-length,
+            .dt-container .dt-search,
+            .dt-container .dt-info,
+            .dt-container .dt-paging {
+                text-align: center !important;
+                display: flex;
+                justify-content: center;
+                width: 100%;
+            }
+            .dt-container .dt-paging ul.pagination {
+                justify-content: center;
+            }
+        }
+        @media (min-width: 768px) {
+            .dt-container .dt-paging {
+                display: flex;
+                justify-content: flex-end;
+            }
+        }
         @media (max-width: 575.98px) {
             .btn-touch {
                 min-height: 44px;
@@ -249,6 +281,18 @@
         const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4000 });
         toast.show();
     };
+
+    // Tampilkan toast otomatis untuk notifikasi flash session (login, tambah, ubah, hapus)
+    @if (session('success'))
+        window.addEventListener('DOMContentLoaded', () => {
+            window.showSipadToast(@json(session('success')), false);
+        });
+    @endif
+    @if (session('error'))
+        window.addEventListener('DOMContentLoaded', () => {
+            window.showSipadToast(@json(session('error')), true);
+        });
+    @endif
 
     // Efek tilt 3D halus pada perangkat dengan pointer presisi (desktop)
     if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {

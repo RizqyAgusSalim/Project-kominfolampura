@@ -26,3 +26,8 @@
 - **Area/berkas:** `backend/resources/views/layouts/app.blade.php`, `backend/resources/views/auth/login.blade.php`, `backend/resources/views/dashboard/index.blade.php`, `backend/resources/views/permintaan/{index,show}.blade.php`.
 - **Bentuk bantuan:** Menambahkan Tailwind CSS CDN (`preflight: false` agar tetap kompatibel dengan Bootstrap 5 & DataTables), efek glassmorphism topbar/login, kartu 3D tilt & animasi masuk 3D (`enter3D`) yang menghormati `prefers-reduced-motion`.
 - **Verifikasi peserta:** Menjalankan `php artisan test` (12 passed, 0 failed).
+
+## 2026-12-09 22:00 WIB — Perapihan Detail, Lupa Password, Notifikasi Toast, Pagination & Cetak Surat PDF
+- **Area/berkas:** `backend/app/Http/Controllers/Web/{AuthController,PermintaanController}.php`, `backend/routes/web.php`, `backend/resources/views/auth/login.blade.php`, `backend/resources/views/layouts/app.blade.php`, `backend/resources/views/permintaan/{show,cetak}.blade.php`, `backend/public/js/permintaan-detail.js`, `backend/tests/Feature/SipadWebTest.php`.
+- **Bentuk bantuan:** Menambahkan modal lupa kata sandi & responsivitas mobile pada login, menyelaraskan pagination DataTables di mobile/tablet/desktop, menambahkan notifikasi flash + auto-toast login/logout/CRUD, merapikan detail permintaan & kotak penolakan, serta menambahkan halaman cetak surat permohonan (PDF via `window.print()`).
+- **Verifikasi peserta:** Menjalankan `php artisan test` (13 passed, 0 failed).
