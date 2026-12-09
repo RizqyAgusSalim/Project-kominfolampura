@@ -1,7 +1,5 @@
 # SIPAD — Sistem Pengelolaan Permintaan Pengembangan Aplikasi Perangkat Daerah
 
-> **Template README.** Nilai bertanda `‹…›` dan kotak `[ ]` **harus diisi/diperbarui dengan hasil nyata** setelah aplikasi benar-benar dijalankan. Jangan klaim fitur berfungsi bila belum diuji.
-
 Uji Kompetensi Tenaga Ahli Full Stack Developer 2026 — Dinas Komunikasi dan Informatika, Pemerintah Kabupaten Lampung Utara.
 
 ---
@@ -10,36 +8,35 @@ Uji Kompetensi Tenaga Ahli Full Stack Developer 2026 — Dinas Komunikasi dan In
 
 | Item | Nilai |
 |---|---|
-| Nama peserta | ‹nama asli› |
+| Nama peserta | ‹Isi Nama Lengkap Peserta› |
 | Nama sistem | SIPAD (Sistem Permintaan Aplikasi Perangkat Daerah) |
-| Backend | Laravel ‹versi, mis. 12.x› · PHP ‹8.2+› |
-| Autentikasi | Web: Session · API: Laravel Sanctum (Bearer) |
-| Database | ‹MySQL 8.x / MariaDB 10.6+› |
-| Frontend | HTML5, CSS3, JavaScript, Bootstrap ‹5.3.x›, DataTables ‹versi› (CDN) |
-| Mobile | Flutter ‹versi› (Dart) · Android 10+ |
+| Backend | Laravel 13.46.0 · PHP 8.3.37 |
+| Autentikasi | Web: Session (`web`) · API: Laravel Sanctum 4.5.0 (Bearer) |
+| Database | MySQL / MariaDB 10.11.19 (XAMPP) |
+| Frontend | HTML5, CSS3, JavaScript, Bootstrap 5.3.3, DataTables 2.1.8, jQuery 3.7.1 (CDN) |
+| Mobile | Belum dibangun (Flutter SDK belum terpasang pada mesin uji) |
 | Timezone / Bahasa | Asia/Jakarta (WIB) · Indonesia |
 
 ## 2. Struktur Repositori
 
 ```
 /backend      Source Laravel (Web + REST API)
-/mobile       Source Flutter
-/docs         ERD, koleksi Postman, pernyataan-ai.md, screenshots/
-/release      File APK
+/mobile       Direktori aplikasi Flutter (belum diimplementasikan)
+/docs         ERD, koleksi Postman, pernyataan-ai.md, kisi-wawancara.md, catatan-bela-diri.md
+/release      File APK (belum tersedia)
 README.md     Dokumen ini
 ```
 
 ## 3. Prasyarat
 
-- PHP ≥ 8.2 dengan ekstensi: `mbstring, xml, curl, mysql(pdo_mysql), fileinfo, openssl, tokenizer, ctype, json, bcmath`
+- PHP ≥ 8.2 dengan ekstensi: `mbstring, xml, curl, pdo_mysql, fileinfo, openssl, tokenizer, ctype, json, bcmath`
 - Composer 2.x
-- MySQL 8.x **atau** MariaDB 10.6+
-- (Mobile) Flutter SDK ‹versi›, Android SDK/emulator atau perangkat Android 10+
+- MySQL 8.x **atau** MariaDB 10.6+ (XAMPP MySQL)
 
 ## 4. Instalasi Backend (dari nol)
 
 ```bash
-git clone ‹url-repo› sipad && cd sipad/backend
+git clone https://github.com/RizqyAgusSalim/Project-kominfolampura.git sipad && cd sipad/backend
 
 # 1. Dependensi
 composer install
@@ -47,10 +44,10 @@ composer install
 # 2. Konfigurasi lingkungan
 cp .env.example .env
 php artisan key:generate
-# Edit .env → DB_DATABASE, DB_USERNAME, DB_PASSWORD
+# Edit .env → sesuaikan DB_DATABASE=sipad, DB_USERNAME=root, DB_PASSWORD=
 
-# 3. Buat database kosong (contoh MySQL)
-mysql -u root -p -e "CREATE DATABASE sipad CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+# 3. Buat database kosong (MySQL XAMPP)
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS sipad CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # 4. Migrasi + seeder (membangun ulang DB dari kosong)
 php artisan migrate:fresh --seed
@@ -64,49 +61,14 @@ Buka: `http://localhost:8000` · API: `http://localhost:8000/api`
 **Variabel `.env` penting**
 | Kunci | Contoh |
 |---|---|
-| `APP_ENV` / `APP_DEBUG` | `local` / `true` (pada produksi **false**) |
+| `APP_ENV` / `APP_DEBUG` | `local` / `true` (pada `.env.example` / produksi **false**) |
 | `APP_TIMEZONE` | `Asia/Jakarta` |
 | `APP_LOCALE` | `id` |
 | `DB_CONNECTION` | `mysql` |
 | `DB_HOST` / `DB_PORT` | `127.0.0.1` / `3306` |
-| `SANCTUM_TOKEN_EXPIRATION` (jika dipakai) | `1440` (menit) |
+| `DB_DATABASE` | `sipad` |
 
-### Alternatif: Docker (opsional)
-‹Isi bila `docker-compose.yml` disediakan, atau hapus bagian ini.›
-
-### Nginx/Apache
-‹Isi contoh vhost dengan root ke `backend/public` bila relevan.›
-
-## 5. Mobile
-
-### 5.1 Menjalankan dari source
-```bash
-cd mobile
-flutter pub get
-flutter run            # emulator/perangkat tersambung
-```
-
-### 5.2 Build APK
-```bash
-flutter build apk --release
-cp build/app/outputs/flutter-apk/app-release.apk ../release/sipad-v1.0.apk
-```
-APK siap pakai: `release/sipad-v1.0.apk` (Android 10+).
-
-### 5.3 Mengatur ulang BASE_URL server (tanpa kompilasi ulang)
-1. Buka aplikasi → layar **Login**.
-2. Ketuk ikon ⚙️ **Alamat Server** (pojok kanan atas).
-3. Isi alamat, simpan, lalu login.
-
-| Skenario | Alamat |
-|---|---|
-| Emulator Android → backend di komputer yang sama | `http://10.0.2.2:8000` |
-| Perangkat fisik (satu Wi-Fi) | `http://‹IP-LAN-komputer›:8000` (jalankan `php artisan serve --host=0.0.0.0`) |
-| Server produksi | `https://‹domain›` |
-
-> Catatan: HTTP (non-HTTPS) hanya untuk pengujian lokal (cleartext diaktifkan di Android manifest).
-
-## 6. Akun Uji (Seeder)
+## 5. Akun Uji (Seeder)
 
 | Peran | Username | Password | Instansi |
 |---|---|---|---|
@@ -116,9 +78,9 @@ APK siap pakai: `release/sipad-v1.0.apk` (Android 10+).
 | Operator Dinas | `operator.dinas` | `Operator#2026` | Dinas Pendidikan |
 | Operator Kecamatan | `operator.kecamatan` | `Operator#2026` | Kecamatan Kotabumi |
 
-Seeder membuat ≥ 5 perangkat daerah fiktif dan 15 permintaan acak beserta riwayat statusnya. Seluruh data bersifat fiktif.
+Seeder membuat 5 perangkat daerah fiktif dan 15 permintaan beserta 44 baris riwayat status yang konsisten. Seluruh data bersifat fiktif.
 
-## 7. Siklus Hidup Permintaan
+## 6. Siklus Hidup Permintaan
 
 ```
 diajukan → diverifikasi → disetujui → dikerjakan → selesai
@@ -132,76 +94,75 @@ diajukan → diverifikasi → disetujui → dikerjakan → selesai
 | disetujui → dikerjakan | Developer (penanggung jawab) | — |
 | dikerjakan → selesai | Developer (penanggung jawab) | Catatan wajib |
 
-Transisi divalidasi di **server**; transisi tidak sah ditolak dengan pesan jelas.
+Transisi divalidasi di **server** melalui `StatusTransitionService`; transisi tidak sah ditolak dengan HTTP 422 / pesan error jelas.
 
-## 8. Daftar Endpoint API
+## 7. Daftar Endpoint API
 
 Header: `Accept: application/json` · Auth: `Authorization: Bearer <token>`
 
 | Method | Endpoint | Auth | Keterangan |
 |---|---|---|---|
-| POST | `/api/login` | Tidak | Kembalikan token akses |
+| POST | `/api/login` | Tidak | Kembalikan token akses (masa berlaku 24 jam) |
 | POST | `/api/logout` | Bearer | Cabut token aktif |
 | GET | `/api/me` | Bearer | Profil user aktif |
 | GET | `/api/permintaan` | Bearer | Query: `status`, `page`, `per_page` |
-| GET | `/api/permintaan/{id}` | Bearer | Detail + riwayat |
+| GET | `/api/permintaan/{id}` | Bearer | Detail + riwayat + lampiran |
 
-Format respons: `{ "success": bool, "message": str, "data": obj|array, "meta": paginasi }`
-Kode: `200, 401, 403, 404, 422 (memuat errors), 500 (tanpa stack trace)`.
+Format respons: `{ "success": bool, "message": str, "data": obj|array|null, "meta": paginasi }`
+Kode HTTP: `200, 401, 403, 404, 422 (memuat errors), 500 (generik tanpa stack trace)`.
 
-Koleksi Postman: `docs/‹nama›.postman_collection.json` (variabel `{{base_url}}`, `{{token}}`).
+Koleksi Postman: [`docs/sipad.postman_collection.json`](docs/sipad.postman_collection.json) (variabel `{{base_url}}`, `{{token}}`).
 
-## 9. Hak Akses (RBAC)
+## 8. Hak Akses (RBAC)
 
 | Kemampuan | Admin | Developer | Operator |
 |---|---|---|---|
-| Kelola pengguna & penugasan | ✅ | ❌ | ❌ |
+| Kelola pengguna & perangkat daerah & penugasan | ✅ | ❌ | ❌ |
 | Ubah status dikerjakan/selesai | ❌ | ✅ (tugasnya) | ❌ |
 | Cakupan data | Semua | Hanya tugasnya | Hanya instansinya |
 | Hapus riwayat status | ❌ | ❌ | ❌ |
 
-Ditegakkan di backend (middleware + Policy + query scope).
+Ditegakkan di backend (middleware `role`, `PermintaanPolicy`, dan query scope `Permintaan::visibleTo`).
 
-## 10. Keamanan yang Diterapkan
-- [ ] Eloquent/Query Builder berparameter (anti SQL Injection)
-- [ ] Escape output Blade (anti XSS) + CSRF pada form & AJAX
-- [ ] Password Bcrypt
-- [ ] Policy + scoping untuk mencegah IDOR
-- [ ] Validasi upload PDF/JPG/PNG ≤ 2 MB, disimpan di disk private
-- [ ] `APP_DEBUG=false` di `.env.example`; stack trace tersembunyi; log tanpa kredensial
-- [ ] Rate limit login
-- [ ] `.env` tidak di-commit
+## 9. Keamanan yang Diterapkan
+- [x] Eloquent/Query Builder berparameter (anti SQL Injection)
+- [x] Escape output Blade `{{ }}` (anti XSS), `textContent` di JS, + CSRF pada form & AJAX
+- [x] Password Bcrypt (`hashed` cast)
+- [x] Policy + query scoping (`visibleTo`) untuk mencegah IDOR
+- [x] Validasi upload PDF/JPG/PNG ≤ 2 MB + cek MIME nyata, disimpan di disk `local` (private)
+- [x] `APP_DEBUG=false` di `.env.example`; stack trace tersembunyi di API 500
+- [x] Rate limit login (`throttle:login`, 5 percobaan/menit) + blokir akun nonaktif (`is_active=false`)
+- [x] `.env` tidak di-commit (`git ls-files` diverifikasi bersih)
 
-## 11. Dokumentasi Lain
-- ERD: `docs/erd.md`
-- Pernyataan Penggunaan AI: `docs/pernyataan-ai.md`
-- Screenshots: `docs/screenshots/`
-- Catatan teknis & asumsi: `docs/ASUMSI.md`
+## 10. Dokumentasi Lain
+- ERD: [`docs/erd.md`](docs/erd.md)
+- Koleksi Postman: [`docs/sipad.postman_collection.json`](docs/sipad.postman_collection.json)
+- Pernyataan Penggunaan AI: [`docs/pernyataan-ai.md`](docs/pernyataan-ai.md)
+- Kisi-kisi Wawancara (30 Q&A): [`docs/kisi-wawancara.md`](docs/kisi-wawancara.md)
+- Catatan Bela Diri: [`docs/catatan-bela-diri.md`](docs/catatan-bela-diri.md)
+- Catatan teknis & asumsi: [`docs/ASUMSI.md`](docs/ASUMSI.md)
 
-## 12. Log Kejujuran
+## 11. Log Kejujuran
 
-> Isi **berdasarkan hasil uji nyata**. ✅ = diuji & berfungsi · ⚠️ = sebagian · ❌ = belum/gagal.
+> Diisi **berdasarkan hasil uji nyata**. ✅ = diuji & berfungsi · ⚠️ = sebagian / belum diuji di browser · ❌ = belum dikerjakan.
 
 | Fungsionalitas | Status | Catatan |
 |---|---|---|
-| Fresh clone + `migrate:fresh --seed` | ‹ › | |
-| Login web (session) 5 akun | ‹ › | |
-| Pengajuan permintaan + lampiran | ‹ › | |
-| Verifikasi/Tolak/Setujui (Admin) | ‹ › | |
-| Dikerjakan/Selesai (Developer) | ‹ › | |
-| Penolakan transisi tidak sah | ‹ › | |
-| Pembatasan lintas-instansi (403) | ‹ › | |
-| DataTables (cari/urut/paginasi) | ‹ › | |
-| AJAX/Fetch tanpa reload | ‹ › | |
-| Tampilan 360px | ‹ › | |
-| REST API 5 endpoint | ‹ › | |
-| Mobile: login & secure storage | ‹ › | |
-| Mobile: daftar + 4 state + pull-to-refresh | ‹ › | |
-| Mobile: base URL dinamis | ‹ › | |
-| APK release di Android 10+ | ‹ › | |
+| Fresh clone + `composer install` + `php artisan test` | ✅ | Diuji pada folder clone baru + `migrate:fresh --seed` ke MySQL XAMPP `sipad` (5 instansi, 5 akun, 15 tiket, 44 riwayat) |
+| Login web (session) 5 akun + blokir nonaktif | ✅ | Teruji via `SipadWebTest` |
+| Pengajuan permintaan + lampiran private | ✅ | Teruji via `SipadWebTest` (PDF valid lolos; `.exe` & >2 MB ditolak 422) |
+| Verifikasi/Tolak/Setujui (Admin) | ✅ | Teruji via `SipadWebTest` |
+| Dikerjakan/Selesai (Developer) | ✅ | Teruji via `SipadWebTest` |
+| Penolakan transisi tidak sah (422) | ✅ | Teruji via `SipadWebTest` |
+| Pembatasan lintas-instansi & salah peran (403) | ✅ | Teruji via `SipadWebTest` & `SipadApiTest` |
+| DataTables (cari/urut/paginasi) | ⚠️ | Terpasang di view dengan CDN 2.1.8, perlu verifikasi visual langsung di browser |
+| AJAX/Fetch tanpa reload (detail & dashboard) | ⚠️ | Endpoint JSON `/permintaan/{id}/transisi` teruji PHPUnit; UI browser menunggu uji visual |
+| Tampilan 360px | ⚠️ | Menggunakan Bootstrap 5 offcanvas & `.table-responsive`, menunggu uji visual browser |
+| REST API 5 endpoint + handler JSON | ✅ | Teruji via `SipadApiTest` (12 test, 80 assertions lulus) |
+| Mobile (Flutter): login, daftar, base URL, APK | ❌ | Belum dikerjakan karena Flutter SDK tidak terpasang pada lingkungan saat ini |
 
 **Defect / keterbatasan yang diketahui**
-1. ‹contoh: Pagination mobile belum infinite scroll — penyebab … — rencana perbaikan …›
+1. Aplikasi mobile Flutter (`/mobile`) dan file rilis APK (`/release/*.apk`) belum dibangun karena Flutter SDK & Android SDK belum tersedia di komputer pengujian, dan peserta memprioritaskan penyelesaian website terlebih dahulu.
 
-## 13. Lisensi & Integritas
-Karya individual peserta untuk keperluan uji kompetensi. Penggunaan AI dideklarasikan pada `docs/pernyataan-ai.md`.
+## 12. Lisensi & Integritas
+Karya individual peserta untuk keperluan uji kompetensi. Penggunaan AI dideklarasikan secara jujur pada [`docs/pernyataan-ai.md`](docs/pernyataan-ai.md).

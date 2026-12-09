@@ -16,3 +16,8 @@
 - **Area/berkas:** `backend/routes/api.php`, `backend/bootstrap/app.php`, `backend/app/Helpers/ApiResponse.php`, `backend/app/Http/Resources/{UserResource,PermintaanResource,PermintaanDetailResource}.php`, `backend/app/Http/Controllers/Api/{AuthController,PermintaanController}.php`, `backend/tests/Feature/SipadApiTest.php`, `docs/sipad.postman_collection.json`.
 - **Bentuk bantuan:** Menginstal Sanctum, membuat 5 endpoint API sesuai PRD §6, menyeragamkan respons JSON `{success,message,data,meta}` + exception handler JSON (401/403/404/422/500), koleksi Postman, dan feature test API.
 - **Verifikasi peserta:** Menjalankan `php artisan route:list --path=api` (5 route) dan `php artisan test` (seluruh test Web & API lulus).
+
+## 2026-12-09 21:05 WIB — Fase 5: Audit Akhir, Fresh Clone Test & Dokumentasi
+- **Area/berkas:** `backend/storage/**/.gitignore`, `README.md`, `docs/pernyataan-ai.md`, `docs/kisi-wawancara.md`.
+- **Bentuk bantuan:** Menjalankan audit keamanan kode & Git, memperbaiki kelengkapan kerangka `backend/storage/` yang terungkap saat *fresh clone test*, mengisi `README.md` dengan hasil nyata, serta menyusun draft `pernyataan-ai.md` dan 30 Q&A `kisi-wawancara.md`.
+- **Verifikasi peserta:** Menjalankan *fresh clone test* (`git clone` ke folder baru, `composer install`, `cp .env.example .env`, `key:generate`, `php artisan test` → 12/12 lulus, 80 assertions).
