@@ -3,6 +3,48 @@
 @section('title', $permintaan->kode_tiket)
 @section('page_title', 'Detail Permintaan')
 
+@push('styles')
+<style>
+    .timeline-list {
+        position: relative;
+        padding-left: 1.65rem;
+    }
+    .timeline-list::before {
+        content: '';
+        position: absolute;
+        left: 0.45rem;
+        top: 0.5rem;
+        bottom: 0.5rem;
+        width: 2px;
+        background: linear-gradient(180deg, #BFDBFE 0%, #CBD5E1 100%);
+        border-radius: 2px;
+    }
+    .timeline-item {
+        position: relative;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .timeline-item:hover {
+        border-color: #CBD5E1;
+        box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    }
+    .timeline-dot {
+        position: absolute;
+        left: -1.55rem;
+        top: 1.05rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background-color: #1D4ED8;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 0 0 2px #BFDBFE;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
     <div>
@@ -162,27 +204,35 @@
         </div>
 
         <div class="card-sipad animate-enter-3d p-3 p-md-4" style="animation-delay: 120ms;">
-            <div class="d-flex align-items-center gap-2 border-bottom pb-2 mb-3">
-                <i class="bi bi-clock-history text-primary"></i>
-                <h2 class="h6 fw-bold mb-0">Timeline Riwayat Status</h2>
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clock-history text-primary"></i>
+                    <h2 class="h6 fw-bold mb-0">Timeline Riwayat Status</h2>
+                </div>
+                <span class="badge bg-light text-secondary border small" id="timelineCountBadge">{{ $permintaan->riwayatStatus->count() }} aktivitas</span>
             </div>
-            <div id="timelineRiwayat" class="d-flex flex-column gap-3">
+            <div id="timelineRiwayat" class="timeline-list d-flex flex-column gap-3">
                 @foreach ($permintaan->riwayatStatus as $riwayat)
-                    <div class="border-start border-2 border-primary-subtle ps-3 position-relative">
-                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                            @if ($riwayat->dari_status)
-                                <span class="small text-muted">{{ $riwayat->dari_status->label() }} &rarr;</span>
-                            @endif
-                            <span class="badge-status" style="{{ $riwayat->ke_status->badgeStyle() }}">
-                                {{ $riwayat->ke_status->label() }}
+                    <div class="timeline-item">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                            <div class="d-flex flex-wrap align-items-center gap-1">
+                                @if ($riwayat->dari_status)
+                                    <span class="small text-muted">{{ $riwayat->dari_status->label() }} &rarr;</span>
+                                @endif
+                                <span class="badge-status" style="{{ $riwayat->ke_status->badgeStyle() }}">
+                                    {{ $riwayat->ke_status->label() }}
+                                </span>
+                            </div>
+                            <span class="text-muted" style="font-size: 0.75rem;">
+                                {{ $riwayat->created_at?->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} WIB
                             </span>
                         </div>
-                        <div class="small text-muted">
-                            Oleh <strong>{{ $riwayat->pengubah?->name ?? '-' }}</strong>
-                            &middot; {{ $riwayat->created_at?->timezone('Asia/Jakarta')->translatedFormat('d M Y H:i') }} WIB
+                        <div class="small text-muted mb-1">
+                            Oleh <strong class="text-dark">{{ $riwayat->pengubah?->name ?? '-' }}</strong>
                         </div>
                         @if ($riwayat->catatan)
-                            <div class="small mt-1 bg-light rounded-2 p-2 border">{{ $riwayat->catatan }}</div>
+                            <div class="small mt-2 bg-white rounded-2 p-2 border text-secondary">{{ $riwayat->catatan }}</div>
                         @endif
                     </div>
                 @endforeach

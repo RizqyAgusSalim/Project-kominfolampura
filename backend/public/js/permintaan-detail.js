@@ -53,39 +53,64 @@
 
     function renderTimeline(riwayatList) {
         const container = document.getElementById('timelineRiwayat');
+        const countBadge = document.getElementById('timelineCountBadge');
         if (!container) return;
         container.textContent = '';
 
+        if (countBadge) {
+            countBadge.textContent = `${riwayatList.length} aktivitas`;
+        }
+
         riwayatList.forEach((item) => {
             const wrapper = document.createElement('div');
-            wrapper.className = 'border-start border-2 border-primary-subtle ps-3 position-relative';
+            wrapper.className = 'timeline-item';
+
+            const dot = document.createElement('span');
+            dot.className = 'timeline-dot';
+            dot.setAttribute('aria-hidden', 'true');
+            wrapper.appendChild(dot);
 
             const rowTop = document.createElement('div');
-            rowTop.className = 'd-flex flex-wrap align-items-center gap-2 mb-1';
+            rowTop.className = 'd-flex flex-wrap align-items-center justify-content-between gap-2 mb-1';
+
+            const statusGroup = document.createElement('div');
+            statusGroup.className = 'd-flex flex-wrap align-items-center gap-1';
 
             if (item.dari_label) {
                 const dariSpan = document.createElement('span');
                 dariSpan.className = 'small text-muted';
                 dariSpan.textContent = `${item.dari_label} \u2192`;
-                rowTop.appendChild(dariSpan);
+                statusGroup.appendChild(dariSpan);
             }
 
             const keSpan = document.createElement('span');
             keSpan.className = 'badge-status';
             keSpan.setAttribute('style', item.ke_style);
             keSpan.textContent = item.ke_label;
-            rowTop.appendChild(keSpan);
+            statusGroup.appendChild(keSpan);
+
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'text-muted';
+            timeSpan.style.fontSize = '0.75rem';
+            timeSpan.textContent = item.waktu;
+
+            rowTop.appendChild(statusGroup);
+            rowTop.appendChild(timeSpan);
 
             const metaDiv = document.createElement('div');
-            metaDiv.className = 'small text-muted';
-            metaDiv.textContent = `Oleh ${item.diubah_oleh} \u00B7 ${item.waktu}`;
+            metaDiv.className = 'small text-muted mb-1';
+            metaDiv.textContent = 'Oleh ';
+            const authorStrong = document.createElement('strong');
+            authorStrong.className = 'text-dark';
+            authorStrong.textContent = item.diubah_oleh;
+            metaDiv.appendChild(authorStrong);
 
             wrapper.appendChild(rowTop);
             wrapper.appendChild(metaDiv);
 
             if (item.catatan) {
                 const catDiv = document.createElement('div');
-                catDiv.className = 'small mt-1 bg-light rounded-2 p-2 border';
+                catDiv.className = 'small mt-2 bg-white rounded-2 p-2 border text-secondary';
                 catDiv.textContent = item.catatan;
                 wrapper.appendChild(catDiv);
             }
