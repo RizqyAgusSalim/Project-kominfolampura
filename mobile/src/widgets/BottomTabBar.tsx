@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -10,10 +11,30 @@ interface Props {
 }
 
 export function BottomTabBar({ activeTab, permintaanLabel, onChange }: Props) {
-  const tabs: Array<{ key: TabKey; label: string; icon: string }> = [
-    { key: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { key: 'permintaan', label: permintaanLabel, icon: '📋' },
-    { key: 'profil', label: 'Akun', icon: '👤' },
+  const tabs: Array<{
+    key: TabKey;
+    label: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    iconActive: keyof typeof Ionicons.glyphMap;
+  }> = [
+    {
+      key: 'dashboard',
+      label: 'Dashboard',
+      icon: 'speedometer-outline',
+      iconActive: 'speedometer',
+    },
+    {
+      key: 'permintaan',
+      label: permintaanLabel,
+      icon: 'document-text-outline',
+      iconActive: 'document-text',
+    },
+    {
+      key: 'profil',
+      label: 'Akun',
+      icon: 'person-outline',
+      iconActive: 'person',
+    },
   ];
 
   return (
@@ -27,7 +48,11 @@ export function BottomTabBar({ activeTab, permintaanLabel, onChange }: Props) {
             onPress={() => onChange(tab.key)}
             activeOpacity={0.8}
           >
-            <Text style={styles.tabIcon}>{tab.icon}</Text>
+            <Ionicons
+              name={active ? tab.iconActive : tab.icon}
+              size={22}
+              color={active ? '#1D4ED8' : '#6B7280'}
+            />
             <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>
               {tab.label}
             </Text>
@@ -44,7 +69,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderTopColor: '#E5E7EB',
-    paddingVertical: 6,
+    paddingVertical: 8,
     paddingHorizontal: 10,
     elevation: 10,
   },
@@ -52,15 +77,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 50,
+    minHeight: 52,
     borderRadius: 12,
-    gap: 2,
+    gap: 3,
   },
   tabItemActive: {
     backgroundColor: '#EFF6FF',
-  },
-  tabIcon: {
-    fontSize: 18,
   },
   tabLabel: {
     fontSize: 11,

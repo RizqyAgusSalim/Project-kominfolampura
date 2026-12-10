@@ -1,7 +1,10 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
+  Platform,
   SafeAreaView,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -58,11 +61,13 @@ export function ProfileScreen({ user, onLogout }: Props) {
             style={styles.actionBtn}
             onPress={() => setShowServerModal(true)}
           >
-            <Text style={styles.actionBtnText}>⚙ Ubah Alamat Server API</Text>
+            <Ionicons name="settings-outline" size={18} color="#1F2937" />
+            <Text style={styles.actionBtnText}>Ubah Alamat Server API</Text>
           </TouchableOpacity>
         </View>
 
         <TouchableOpacity style={styles.logoutBtn} onPress={onLogout}>
+          <Ionicons name="log-out-outline" size={18} color="#FFFFFF" />
           <Text style={styles.logoutBtnText}>Keluar dari Akun</Text>
         </TouchableOpacity>
       </ScrollView>
@@ -80,7 +85,8 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: '#0B1F44',
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 14 : 14,
+    paddingBottom: 16,
   },
   headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
   content: { padding: 16, gap: 14 },
@@ -127,6 +133,9 @@ const styles = StyleSheet.create({
   infoValue: { fontSize: 12, color: '#1F2937', fontWeight: '600', flexShrink: 1, textAlign: 'right' },
   sectionTitle: { fontSize: 14, fontWeight: '700', color: '#0B1F44', marginBottom: 10 },
   actionBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
     backgroundColor: '#F3F4F6',
     borderRadius: 10,
     paddingVertical: 13,
@@ -134,6 +143,9 @@ const styles = StyleSheet.create({
   },
   actionBtnText: { color: '#1F2937', fontWeight: '600', fontSize: 14 },
   logoutBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
     backgroundColor: '#DC2626',
     borderRadius: 12,
     paddingVertical: 14,

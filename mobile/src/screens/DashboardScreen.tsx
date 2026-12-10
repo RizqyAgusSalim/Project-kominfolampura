@@ -1,15 +1,18 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   RefreshControl,
   SafeAreaView,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { PermintaanItem, STATUS_META, StatusPermintaan, User } from '../models/types';
+import { PermintaanItem, StatusPermintaan, User } from '../models/types';
 import { PermintaanRepository } from '../repositories/permintaanRepository';
 import { StatusChip } from '../widgets/StatusChip';
 
@@ -85,12 +88,10 @@ export function DashboardScreen({ user, onSelect, onGoToList }: Props) {
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
-        <View>
-          <Text style={styles.headerTitle}>Dashboard SIPAD</Text>
-          <Text style={styles.headerSub}>
-            {user.name} · {user.perangkat_daerah?.nama ?? user.role}
-          </Text>
-        </View>
+        <Text style={styles.headerTitle}>Dashboard SIPAD</Text>
+        <Text style={styles.headerSub}>
+          {user.name} · {user.perangkat_daerah?.nama ?? user.role}
+        </Text>
       </View>
 
       {loading ? (
@@ -100,7 +101,7 @@ export function DashboardScreen({ user, onSelect, onGoToList }: Props) {
         </View>
       ) : error ? (
         <View style={styles.centerState}>
-          <Text style={styles.stateIcon}>☁</Text>
+          <Ionicons name="cloud-offline-outline" size={44} color="#6B7280" />
           <Text style={styles.errorTitle}>Gagal Memuat Dashboard</Text>
           <Text style={styles.stateText}>{error}</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={() => loadDashboard(false)}>
@@ -126,7 +127,8 @@ export function DashboardScreen({ user, onSelect, onGoToList }: Props) {
               ) : null}
             </View>
             <TouchableOpacity style={styles.refreshPill} onPress={() => loadDashboard(true)}>
-              <Text style={styles.refreshPillText}>↻ Muat ulang</Text>
+              <Ionicons name="refresh-outline" size={14} color="#1D4ED8" />
+              <Text style={styles.refreshPillText}>Muat ulang</Text>
             </TouchableOpacity>
           </View>
 
@@ -147,7 +149,7 @@ export function DashboardScreen({ user, onSelect, onGoToList }: Props) {
             <View style={styles.recentHeader}>
               <Text style={styles.sectionTitle}>5 Permintaan Terbaru</Text>
               <TouchableOpacity onPress={onGoToList}>
-                <Text style={styles.linkText}>Lihat semua →</Text>
+                <Text style={styles.linkText}>Lihat semua</Text>
               </TouchableOpacity>
             </View>
 
@@ -186,13 +188,13 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: '#0B1F44',
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 14 : 14,
+    paddingBottom: 16,
   },
   headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
   headerSub: { color: '#CBD5E1', fontSize: 12, marginTop: 2 },
   centerState: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
-  stateIcon: { fontSize: 36, marginBottom: 8 },
-  errorTitle: { fontSize: 16, fontWeight: '700', color: '#1F2937' },
+  errorTitle: { fontSize: 16, fontWeight: '700', color: '#1F2937', marginTop: 10 },
   stateText: { fontSize: 13, color: '#6B7280', textAlign: 'center', marginTop: 8 },
   retryBtn: {
     marginTop: 16,
@@ -211,9 +213,12 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 15, fontWeight: '700', color: '#0B1F44' },
   updatedText: { fontSize: 11, color: '#6B7280', marginTop: 2 },
   refreshPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     backgroundColor: '#E0EAFF',
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: 999,
   },
   refreshPillText: { color: '#1D4ED8', fontSize: 12, fontWeight: '700' },

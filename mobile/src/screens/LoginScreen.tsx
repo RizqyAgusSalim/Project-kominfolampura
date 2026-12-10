@@ -1,9 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
+  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -51,17 +53,10 @@ export function LoginScreen({ sessionNotice, onLoginSuccess }: Props) {
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <View style={styles.topBar}>
-          <TouchableOpacity
-            style={styles.gearBtn}
-            onPress={() => setShowServerModal(true)}
-            accessibilityLabel="Pengaturan Alamat Server"
-          >
-            <Text style={styles.gearText}>⚙ Alamat Server</Text>
-          </TouchableOpacity>
-        </View>
-
         <View style={styles.card}>
+          <View style={styles.logoWrap}>
+            <Ionicons name="layers" size={28} color="#FFFFFF" />
+          </View>
           <Text style={styles.brand}>SIPAD</Text>
           <Text style={styles.subtitle}>
             Sistem Permintaan Aplikasi Perangkat Daerah
@@ -98,9 +93,11 @@ export function LoginScreen({ sessionNotice, onLoginSuccess }: Props) {
               style={styles.toggleBtn}
               onPress={() => setShowPassword((prev) => !prev)}
             >
-              <Text style={styles.toggleText}>
-                {showPassword ? 'Tutup' : 'Lihat'}
-              </Text>
+              <Ionicons
+                name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+                size={20}
+                color="#374151"
+              />
             </TouchableOpacity>
           </View>
 
@@ -118,6 +115,15 @@ export function LoginScreen({ sessionNotice, onLoginSuccess }: Props) {
             )}
           </TouchableOpacity>
         </View>
+
+        <TouchableOpacity
+          style={styles.serverBtn}
+          onPress={() => setShowServerModal(true)}
+          accessibilityLabel="Pengaturan Alamat Server"
+        >
+          <Ionicons name="settings-outline" size={16} color="#E0EAFF" />
+          <Text style={styles.serverBtnText}>Pengaturan Alamat Server</Text>
+        </TouchableOpacity>
       </KeyboardAvoidingView>
 
       <BaseUrlModal
@@ -132,36 +138,31 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: '#0B1F44',
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) : 0,
   },
   container: {
     flex: 1,
     justifyContent: 'center',
     padding: 20,
   },
-  topBar: {
-    position: 'absolute',
-    top: 16,
-    right: 20,
-  },
-  gearBtn: {
-    backgroundColor: 'rgba(255,255,255,0.14)',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 999,
-  },
-  gearText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '600',
-  },
   card: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 24,
     elevation: 6,
   },
+  logoWrap: {
+    width: 54,
+    height: 54,
+    borderRadius: 14,
+    backgroundColor: '#1D4ED8',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
   brand: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: '800',
     color: '#0B1F44',
     textAlign: 'center',
@@ -211,16 +212,13 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   toggleBtn: {
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 12,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: '#D1D5DB',
-  },
-  toggleText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorText: {
     color: '#DC2626',
@@ -230,8 +228,8 @@ const styles = StyleSheet.create({
   },
   loginBtn: {
     backgroundColor: '#1D4ED8',
-    borderRadius: 10,
-    paddingVertical: 13,
+    borderRadius: 12,
+    paddingVertical: 14,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -242,5 +240,20 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
+  },
+  serverBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 18,
+    paddingVertical: 12,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+  },
+  serverBtnText: {
+    color: '#E0EAFF',
+    fontSize: 13,
+    fontWeight: '600',
   },
 });

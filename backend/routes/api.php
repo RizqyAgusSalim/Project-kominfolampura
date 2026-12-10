@@ -9,6 +9,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 Route::middleware(['auth:sanctum', 'role'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/developers', [PermintaanController::class, 'developers']);
     Route::get('/permintaan', [PermintaanController::class, 'index']);
     Route::get('/permintaan/{permintaan}', [PermintaanController::class, 'show']);
+    Route::post('/permintaan/{permintaan}/transisi', [PermintaanController::class, 'transisi']);
 });

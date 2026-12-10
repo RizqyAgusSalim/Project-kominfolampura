@@ -83,6 +83,7 @@ export default function App() {
         <StatusBar style="light" />
         <PermintaanDetailScreen
           permintaanId={selectedItem.id}
+          user={user}
           onBack={() => setSelectedItem(null)}
         />
       </View>

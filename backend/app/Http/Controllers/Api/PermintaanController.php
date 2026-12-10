@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\Role;
 use App\Enums\StatusPermintaan;
 use App\Helpers\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\TransisiRequest;
 use App\Http\Resources\PermintaanDetailResource;
 use App\Http\Resources\PermintaanResource;
 use App\Models\Permintaan;
+use App\Models\User;
+use App\Services\StatusTransitionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -15,6 +19,9 @@ use Illuminate\Validation\Rule;
 
 class PermintaanController extends Controller
 {
+    public function __construct(
+        private readonly StatusTransitionService $transitionService,
+    ) {}
     public function index(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -64,5 +71,38 @@ class PermintaanController extends Controller
             new PermintaanDetailResource($permintaan),
             'Detail permintaan berhasil dimuat.'
         );
+    }
+
+    public function transisi(TransisiRequest $request, Permintaan $permintaan): JsonResponse
+    {
+        $validated = $request->validated();
+        $keStatus = StatusPermintaan::from($validated['ke_status']);
+
+        $updated = $this->transitionService->transition(
+            $permintaan,
+            $keStatus,
+            $request->user(),
+            $validated
+        );
+
+        return ApiResponse::success(
+            new PermintaanDetailResource($updated),
+            "Status berhasil diubah menjadi {$updated->status->label()}."
+        );
+    }
+
+    public function developers(Request $request): JsonResponse
+    {
+        if (! $request->user()->isAdmin()) {
+            return ApiResponse::error('Anda tidak memiliki akses ke sumber daya ini.', 403);
+        }
+
+        $devs = User::query()
+            ->where('role', Role::Developer->value)
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'username']);
+
+        return ApiResponse::success($devs, 'Daftar developer berhasil dimuat.');
     }
 }

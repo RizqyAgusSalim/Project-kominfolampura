@@ -111,4 +111,43 @@ class SipadApiTest extends TestCase
             ->assertStatus(404)
             ->assertJsonPath('success', false);
     }
+
+    public function test_api_transisi_status_dan_developers_berhasil_serta_proteksi_403_422(): void
+    {
+        $admin = User::where('username', 'admin')->firstOrFail();
+        $dev1 = User::where('username', 'dev1')->firstOrFail();
+        $opDinas = User::where('username', 'operator.dinas')->firstOrFail();
+
+        $tokenAdmin = $admin->createToken('test')->plainTextToken;
+        $tokenDev1 = $dev1->createToken('test')->plainTextToken;
+        $tokenOp = $opDinas->createToken('test')->plainTextToken;
+
+        $tiket = Permintaan::where('status', 'diajukan')->firstOrFail();
+
+        // Operator tidak boleh lihat /api/developers atau ubah status
+        $this->withToken($tokenOp)->getJson('/api/developers')->assertStatus(403);
+        $this->withToken($tokenOp)->postJson("/api/permintaan/{$tiket->id}/transisi", [
+            'ke_status' => 'diverifikasi',
+        ])->assertStatus(403);
+
+        // Admin ambil daftar developer & verifikasi
+        $this->app['auth']->forgetGuards();
+        $this->withToken($tokenAdmin)->getJson('/api/developers')->assertOk();
+        $this->withToken($tokenAdmin)->postJson("/api/permintaan/{$tiket->id}/transisi", [
+            'ke_status' => 'diverifikasi',
+        ])->assertOk()->assertJsonPath('data.status', 'diverifikasi');
+
+        // Admin setujui -> disetujui
+        $this->withToken($tokenAdmin)->postJson("/api/permintaan/{$tiket->id}/transisi", [
+            'ke_status' => 'disetujui',
+            'developer_id' => $dev1->id,
+            'prioritas' => 'tinggi',
+        ])->assertOk()->assertJsonPath('data.status', 'disetujui');
+
+        // Developer mulai kerjakan
+        $this->app['auth']->forgetGuards();
+        $this->withToken($tokenDev1)->postJson("/api/permintaan/{$tiket->id}/transisi", [
+            'ke_status' => 'dikerjakan',
+        ])->assertOk()->assertJsonPath('data.status', 'dikerjakan');
+    }
 }

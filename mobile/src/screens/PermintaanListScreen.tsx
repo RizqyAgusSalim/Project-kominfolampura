@@ -1,10 +1,13 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Platform,
   RefreshControl,
   SafeAreaView,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -13,7 +16,6 @@ import {
 import {
   PRIORITAS_COLOR,
   PermintaanItem,
-  STATUS_META,
   StatusPermintaan,
   User,
 } from '../models/types';
@@ -92,14 +94,12 @@ export function PermintaanListScreen({ user, onSelect }: Props) {
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
-        <View>
-          <Text style={styles.headerTitle}>
-            {user.role === 'developer' ? 'Tugas Saya' : 'Daftar Permintaan'}
-          </Text>
-          <Text style={styles.headerSub}>
-            {user.name} ({user.role})
-          </Text>
-        </View>
+        <Text style={styles.headerTitle}>
+          {user.role === 'developer' ? 'Tugas Saya' : 'Daftar Permintaan'}
+        </Text>
+        <Text style={styles.headerSub}>
+          {user.name} ({user.role})
+        </Text>
       </View>
 
       <View style={styles.filterBar}>
@@ -137,7 +137,7 @@ export function PermintaanListScreen({ user, onSelect }: Props) {
         </View>
       ) : error ? (
         <View style={styles.centerState}>
-          <Text style={styles.stateIcon}>☁</Text>
+          <Ionicons name="cloud-offline-outline" size={44} color="#6B7280" />
           <Text style={styles.errorTitle}>Gagal Memuat Data</Text>
           <Text style={styles.stateText}>{error}</Text>
           <TouchableOpacity
@@ -149,7 +149,7 @@ export function PermintaanListScreen({ user, onSelect }: Props) {
         </View>
       ) : items.length === 0 ? (
         <View style={styles.centerState}>
-          <Text style={styles.stateIcon}>📭</Text>
+          <Ionicons name="file-tray-outline" size={44} color="#6B7280" />
           <Text style={styles.stateText}>Belum ada permintaan.</Text>
           <TouchableOpacity
             style={styles.retryBtn}
@@ -229,20 +229,11 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: '#0B1F44',
     paddingHorizontal: 16,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 14 : 14,
+    paddingBottom: 16,
   },
   headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
   headerSub: { color: '#CBD5E1', fontSize: 12, marginTop: 2 },
-  logoutBtn: {
-    backgroundColor: 'rgba(255,255,255,0.14)',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 8,
-  },
-  logoutText: { color: '#FFFFFF', fontSize: 12, fontWeight: '600' },
   filterBar: {
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
@@ -251,7 +242,7 @@ const styles = StyleSheet.create({
   filterContent: { paddingHorizontal: 12, paddingVertical: 10, gap: 8 },
   filterChip: {
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 7,
     borderRadius: 999,
     backgroundColor: '#F3F4F6',
   },
@@ -264,11 +255,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 24,
   },
-  stateIcon: { fontSize: 36, marginBottom: 8 },
   errorTitle: {
     fontSize: 16,
     fontWeight: '700',
     color: '#1F2937',
+    marginTop: 10,
     marginBottom: 4,
   },
   stateText: {

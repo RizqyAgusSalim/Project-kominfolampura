@@ -6,6 +6,12 @@ import {
   StatusPermintaan,
 } from '../models/types';
 
+export interface DeveloperOption {
+  id: number;
+  name: string;
+  username: string;
+}
+
 export const PermintaanRepository = {
   async list(params: {
     page?: number;
@@ -34,5 +40,33 @@ export const PermintaanRepository = {
       auth: true,
     });
     return res.data;
+  },
+
+  async developers(): Promise<DeveloperOption[]> {
+    const res = await apiRequest<DeveloperOption[]>('/api/developers', {
+      auth: true,
+    });
+    return res.data;
+  },
+
+  async transition(
+    id: number,
+    payload: {
+      ke_status: StatusPermintaan;
+      catatan?: string;
+      alasan?: string;
+      developer_id?: number;
+      prioritas?: string;
+    }
+  ): Promise<{ detail: PermintaanDetail; message: string }> {
+    const res = await apiRequest<PermintaanDetail>(
+      `/api/permintaan/${id}/transisi`,
+      {
+        method: 'POST',
+        body: payload,
+        auth: true,
+      }
+    );
+    return { detail: res.data, message: res.message };
   },
 };
