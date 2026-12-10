@@ -86,6 +86,13 @@ export function DashboardScreen({ user, onSelect, onGoToList, onCreateNew }: Pro
     loadDashboard(false);
   }, [loadDashboard]);
 
+  const roleLabel =
+    user.role === 'admin'
+      ? 'Admin Diskominfo'
+      : user.role === 'developer'
+      ? 'Developer'
+      : 'Operator Perangkat Daerah';
+
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.header}>
@@ -120,6 +127,16 @@ export function DashboardScreen({ user, onSelect, onGoToList, onCreateNew }: Pro
             />
           }
         >
+          <View style={styles.welcomeBanner}>
+            <Text style={styles.welcomeMeta}>
+              {roleLabel}
+              {user.perangkat_daerah?.nama ? ` · ${user.perangkat_daerah.nama}` : ''}
+            </Text>
+            <Text style={styles.welcomeTitle}>Selamat Datang, {user.name}!</Text>
+            <Text style={styles.welcomeSub}>
+              Pantau progres dan kelola permintaan pengembangan aplikasi perangkat daerah secara terpadu.
+            </Text>
+          </View>
           <View style={styles.sectionHeader}>
             <View>
               <Text style={styles.sectionTitle}>Ringkasan Permintaan</Text>
@@ -213,6 +230,29 @@ const styles = StyleSheet.create({
   },
   retryText: { color: '#FFFFFF', fontWeight: '600' },
   content: { padding: 14, gap: 14 },
+  welcomeBanner: {
+    backgroundColor: '#1D4ED8',
+    borderRadius: 16,
+    padding: 16,
+    elevation: 3,
+  },
+  welcomeMeta: {
+    color: '#BFDBFE',
+    fontSize: 11,
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  welcomeTitle: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '800',
+    marginBottom: 4,
+  },
+  welcomeSub: {
+    color: '#E0EAFF',
+    fontSize: 12,
+    lineHeight: 17,
+  },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
