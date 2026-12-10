@@ -78,14 +78,17 @@
                    id="lampiran"
                    name="lampiran[]"
                    multiple
-                   accept=".pdf,.jpg,.jpeg,.png">
+                   data-max-files="5"
+                   accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png">
             <div class="form-text">Format PDF/JPG/PNG, maksimal 2 MB per berkas (maksimal 5 berkas).</div>
+            <div id="lampiranClientError" class="invalid-feedback d-none"></div>
             @error('lampiran')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
             @error('lampiran.*')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
+            <ul id="lampiranPreviewList" class="list-group mt-2"></ul>
         </div>
 
         <button type="submit" class="btn btn-primary btn-touch px-4" id="btnSubmitForm">
@@ -96,6 +99,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/lampiran-upload.js') }}"></script>
 <script>
     document.getElementById('formPermintaan').addEventListener('submit', function () {
         const btn = document.getElementById('btnSubmitForm');

@@ -46,11 +46,9 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        $loggedInUser = Auth::user();
-
         return redirect()
             ->intended(route('dashboard'))
-            ->with('success', 'Login berhasil. Selamat datang, '.$loggedInUser->name.'.');
+            ->with('success', 'Login berhasil.');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -36,7 +36,9 @@ Route::middleware(['auth', 'role'])->group(function () {
     Route::delete('/permintaan/{permintaan}', [PermintaanController::class, 'destroy'])->name('permintaan.destroy');
     Route::post('/permintaan/{permintaan}/transisi', TransisiController::class)->name('permintaan.transisi');
 
-    Route::get('/lampiran/{lampiran}/unduh', [LampiranController::class, 'download'])->name('lampiran.unduh');
+    Route::get('/lampiran/{lampiran}/unduh', [LampiranController::class, 'download'])
+        ->middleware('throttle:download')
+        ->name('lampiran.unduh');
 
     Route::middleware('role:admin')->group(function () {
         Route::resource('pengguna', UserController::class)->except(['show']);

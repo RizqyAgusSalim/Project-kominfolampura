@@ -4,20 +4,38 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
+<div class="card-sipad animate-enter-3d p-3 p-md-4 mb-4 border-0 text-white"
+     style="background: linear-gradient(135deg, #0B1F44 0%, #1D4ED8 100%);">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="small text-white-50 mb-1">
+                {{ auth()->user()->role->label() }}
+                @if (auth()->user()->perangkatDaerah)
+                    &middot; {{ auth()->user()->perangkatDaerah->nama }}
+                @endif
+            </div>
+            <h1 class="h3 fw-bold mb-1">Selamat Datang, {{ auth()->user()->name }}!</h1>
+            <p class="small text-white-75 mb-0">
+                Pantau progres dan kelola permintaan pengembangan aplikasi perangkat daerah secara terpadu.
+            </p>
+        </div>
+        @if (auth()->user()->isOperator())
+            <a href="{{ route('permintaan.create') }}" class="btn btn-light text-primary fw-semibold btn-touch shadow-sm">
+                <i class="bi bi-plus-lg me-1"></i> Ajukan Permintaan Baru
+            </a>
+        @endif
+    </div>
+</div>
+
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-        <h1 class="h4 fw-bold mb-0">Ringkasan Permintaan</h1>
+        <h2 class="h5 fw-bold mb-0">Ringkasan Permintaan</h2>
         <small class="text-muted">Diperbarui <span id="lastUpdatedText">{{ $updatedAt }}</span></small>
     </div>
     <div class="d-flex gap-2">
         <button type="button" id="btnRefreshStats" class="btn btn-outline-primary btn-sm btn-touch">
             <i class="bi bi-arrow-clockwise me-1"></i> Muat ulang
         </button>
-        @if (auth()->user()->isOperator())
-            <a href="{{ route('permintaan.create') }}" class="btn btn-primary btn-sm btn-touch">
-                <i class="bi bi-plus-lg me-1"></i> Ajukan Baru
-            </a>
-        @endif
     </div>
 </div>
 

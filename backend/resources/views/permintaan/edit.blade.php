@@ -91,17 +91,24 @@
                    id="lampiran"
                    name="lampiran[]"
                    multiple
-                   accept=".pdf,.jpg,.jpeg,.png">
+                   data-max-files="{{ max(0, 5 - $permintaan->lampiran->count()) }}"
+                   accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png">
             <div class="form-text">PDF/JPG/PNG, maks 2 MB per berkas. Total lampiran maks 5 berkas.</div>
+            <div id="lampiranClientError" class="invalid-feedback d-none"></div>
             @error('lampiran')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
             @error('lampiran.*')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
+            <ul id="lampiranPreviewList" class="list-group mt-2"></ul>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-touch px-4">Simpan Perubahan</button>
+        <button type="submit" class="btn btn-primary btn-touch px-4" id="btnSubmitForm">Simpan Perubahan</button>
     </form>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/lampiran-upload.js') }}"></script>
+@endpush

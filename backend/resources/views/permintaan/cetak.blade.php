@@ -50,10 +50,10 @@
 </head>
 <body>
 <div class="toolbar-print d-flex justify-content-between align-items-center gap-2 px-2 no-print">
-    <a href="{{ route('permintaan.show', $permintaan) }}" class="btn btn-outline-secondary btn-sm bg-white">
+    <a href="{{ route('permintaan.show', $permintaan) }}" class="btn btn-light border text-dark btn-sm shadow-sm">
         <i class="bi bi-arrow-left me-1"></i> Kembali ke Detail
     </a>
-    <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">
+    <button type="button" onclick="window.print()" class="btn btn-primary btn-sm shadow-sm">
         <i class="bi bi-printer me-1"></i> Cetak / Simpan PDF
     </button>
 </div>

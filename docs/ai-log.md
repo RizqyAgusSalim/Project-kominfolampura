@@ -41,3 +41,8 @@
 - **Area/berkas:** `mobile/App.tsx`, `mobile/src/screens/{DashboardScreen,ProfileScreen,PermintaanListScreen}.tsx`, `mobile/src/widgets/BottomTabBar.tsx`, `release/sipad-v1.0.apk`.
 - **Bentuk bantuan:** Menambahkan layar Dashboard (kartu ringkasan per status + 5 permintaan terbaru + pull-to-refresh), layar Akun/Profil (pengaturan Alamat Server & tombol Keluar), dan `BottomTabBar` di area *thumb zone* bawah layar.
 - **Verifikasi peserta:** Menjalankan `npm.cmd run typecheck` (0 error) dan `.\gradlew.bat assembleRelease` (`BUILD SUCCESSFUL`, `release/sipad-v1.0.apk`).
+
+## 2026-12-10 08:46 WIB — Perbaikan Print Hover, Welcome Banner, Rate Limit Unduh, & Upload Queue UI
+- **Area/berkas:** `backend/resources/views/permintaan/{cetak,show,create,edit}.blade.php`, `backend/resources/views/layouts/app.blade.php`, `backend/resources/views/dashboard/index.blade.php`, `backend/app/Http/Controllers/Web/AuthController.php`, `backend/app/Providers/AppServiceProvider.php`, `backend/routes/web.php`, `backend/public/js/lampiran-upload.js`.
+- **Bentuk bantuan:** Memperbaiki kontras tombol hover pada halaman cetak PDF, menghilangkan duplikasi notifikasi flash dengan satu banner Selamat Datang besar di Dashboard + Toast, menambahkan rate limit `throttle:download` (10/menit) & cooldown tombol unduh, serta membuat UI antrean unggah berkas (`lampiran-upload.js`) dengan validasi format/ukuran instan (menolak `.mp4`/video), state membaca berkas (disable tombol submit), dan tombol hapus per berkas.
+- **Verifikasi peserta:** Menjalankan `php artisan test` (13 passed, 0 failed).

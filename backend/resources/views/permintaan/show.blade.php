@@ -148,7 +148,8 @@
                                 <span class="fw-medium">{{ $file->nama_asli }}</span>
                                 <span class="text-muted">({{ number_format($file->ukuran / 1024, 1) }} KB)</span>
                             </div>
-                            <a href="{{ route('lampiran.unduh', $file) }}" class="btn btn-sm btn-outline-primary flex-shrink-0">
+                            <a href="{{ route('lampiran.unduh', $file) }}"
+                               class="btn btn-sm btn-outline-primary flex-shrink-0 btn-unduh-lampiran">
                                 <i class="bi bi-download me-1"></i> Unduh
                             </a>
                         </li>
@@ -360,4 +361,21 @@
 
 @push('scripts')
 <script src="{{ asset('js/permintaan-detail.js') }}"></script>
+<script>
+    document.querySelectorAll('.btn-unduh-lampiran').forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+            if (btn.classList.contains('disabled')) {
+                e.preventDefault();
+                return;
+            }
+            btn.classList.add('disabled');
+            const originalHtml = btn.innerHTML;
+            btn.textContent = 'Mengunduh...';
+            setTimeout(() => {
+                btn.classList.remove('disabled');
+                btn.innerHTML = originalHtml;
+            }, 2500);
+        });
+    });
+</script>
 @endpush
