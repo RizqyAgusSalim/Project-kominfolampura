@@ -8,7 +8,7 @@ Uji Kompetensi Tenaga Ahli Full Stack Developer 2026 — Dinas Komunikasi dan In
 
 | Item | Nilai |
 |---|---|
-| Nama peserta | ‹Isi Nama Lengkap Peserta› |
+| Nama peserta | ‹Rizqy Agus Salim› |
 | Nama sistem | SIPAD (Sistem Permintaan Aplikasi Perangkat Daerah) |
 | Backend | Laravel 13.46.0 · PHP 8.3.37 |
 | Autentikasi | Web: Session (`web`) · API: Laravel Sanctum 4.5.0 (Bearer) |
