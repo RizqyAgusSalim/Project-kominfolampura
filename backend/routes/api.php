@@ -11,6 +11,7 @@ Route::middleware(['auth:sanctum', 'role'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/developers', [PermintaanController::class, 'developers']);
     Route::get('/permintaan', [PermintaanController::class, 'index']);
+    Route::post('/permintaan', [PermintaanController::class, 'store'])->middleware('role:operator');
     Route::get('/permintaan/{permintaan}', [PermintaanController::class, 'show']);
     Route::post('/permintaan/{permintaan}/transisi', [PermintaanController::class, 'transisi']);
 });

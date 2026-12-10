@@ -6,11 +6,13 @@ use App\Enums\Role;
 use App\Enums\StatusPermintaan;
 use App\Helpers\ApiResponse;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StorePermintaanRequest;
 use App\Http\Requests\TransisiRequest;
 use App\Http\Resources\PermintaanDetailResource;
 use App\Http\Resources\PermintaanResource;
 use App\Models\Permintaan;
 use App\Models\User;
+use App\Services\PermintaanService;
 use App\Services\StatusTransitionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,6 +23,7 @@ class PermintaanController extends Controller
 {
     public function __construct(
         private readonly StatusTransitionService $transitionService,
+        private readonly PermintaanService $permintaanService,
     ) {}
     public function index(Request $request): JsonResponse
     {
@@ -70,6 +73,31 @@ class PermintaanController extends Controller
         return ApiResponse::success(
             new PermintaanDetailResource($permintaan),
             'Detail permintaan berhasil dimuat.'
+        );
+    }
+
+    public function store(StorePermintaanRequest $request): JsonResponse
+    {
+        Gate::authorize('create', Permintaan::class);
+
+        $permintaan = $this->permintaanService->create(
+            $request->user(),
+            $request->validated(),
+            $request->file('lampiran', [])
+        );
+
+        $permintaan->load([
+            'pemohon',
+            'perangkatDaerah',
+            'developer',
+            'riwayatStatus.pengubah',
+            'lampiran',
+        ]);
+
+        return ApiResponse::success(
+            new PermintaanDetailResource($permintaan),
+            "Permintaan {$permintaan->kode_tiket} berhasil diajukan.",
+            201
         );
     }
 

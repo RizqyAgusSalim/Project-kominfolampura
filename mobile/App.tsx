@@ -5,6 +5,7 @@ import { setUnauthorizedHandler } from './src/core/apiClient';
 import { TokenStore } from './src/core/secureStore';
 import { PermintaanItem, User } from './src/models/types';
 import { AuthRepository } from './src/repositories/authRepository';
+import { AjukanPermintaanScreen } from './src/screens/AjukanPermintaanScreen';
 import { DashboardScreen } from './src/screens/DashboardScreen';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { PermintaanDetailScreen } from './src/screens/PermintaanDetailScreen';
@@ -17,12 +18,14 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
   const [selectedItem, setSelectedItem] = useState<PermintaanItem | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
   const [sessionNotice, setSessionNotice] = useState<string | null>(null);
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
       setUser(null);
       setSelectedItem(null);
+      setShowCreate(false);
       setActiveTab('dashboard');
       setSessionNotice('Sesi berakhir, silakan masuk lagi.');
     });
@@ -47,6 +50,7 @@ export default function App() {
   const handleLogout = async () => {
     await AuthRepository.logout();
     setSelectedItem(null);
+    setShowCreate(false);
     setActiveTab('dashboard');
     setUser(null);
     setSessionNotice(null);
@@ -77,6 +81,21 @@ export default function App() {
     );
   }
 
+  if (showCreate) {
+    return (
+      <View style={{ flex: 1 }}>
+        <StatusBar style="light" />
+        <AjukanPermintaanScreen
+          onBack={() => setShowCreate(false)}
+          onCreated={(detail) => {
+            setShowCreate(false);
+            setSelectedItem(detail);
+          }}
+        />
+      </View>
+    );
+  }
+
   if (selectedItem) {
     return (
       <View style={{ flex: 1 }}>
@@ -101,11 +120,13 @@ export default function App() {
             user={user}
             onSelect={(item) => setSelectedItem(item)}
             onGoToList={() => setActiveTab('permintaan')}
+            onCreateNew={() => setShowCreate(true)}
           />
         ) : activeTab === 'permintaan' ? (
           <PermintaanListScreen
             user={user}
             onSelect={(item) => setSelectedItem(item)}
+            onCreateNew={() => setShowCreate(true)}
           />
         ) : (
           <ProfileScreen user={user} onLogout={handleLogout} />

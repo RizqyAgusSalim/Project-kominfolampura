@@ -150,4 +150,32 @@ class SipadApiTest extends TestCase
             'ke_status' => 'dikerjakan',
         ])->assertOk()->assertJsonPath('data.status', 'dikerjakan');
     }
+
+    public function test_api_operator_dapat_mengajukan_permintaan_dan_non_operator_ditolak_403(): void
+    {
+        $opDinas = User::where('username', 'operator.dinas')->firstOrFail();
+        $admin = User::where('username', 'admin')->firstOrFail();
+
+        $tokenOp = $opDinas->createToken('test')->plainTextToken;
+        $tokenAdmin = $admin->createToken('test')->plainTextToken;
+
+        // Admin tidak boleh mengajukan permintaan -> 403
+        $this->withToken($tokenAdmin)->postJson('/api/permintaan', [
+            'judul' => 'Percobaan Admin Ajukan',
+            'jenis' => 'aplikasi_baru',
+            'deskripsi' => 'Deskripsi minimal dua puluh karakter untuk pengujian API.',
+            'target_selesai' => now()->addDays(7)->toDateString(),
+        ])->assertStatus(403);
+
+        // Operator mengajukan permintaan -> 201
+        $this->app['auth']->forgetGuards();
+        $this->withToken($tokenOp)->postJson('/api/permintaan', [
+            'judul' => 'Aplikasi Mobile Pengaduan Dinas',
+            'jenis' => 'aplikasi_baru',
+            'deskripsi' => 'Aplikasi mobile untuk menerima pengaduan layanan masyarakat secara cepat.',
+            'target_selesai' => now()->addDays(10)->toDateString(),
+        ])->assertStatus(201)
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.status', 'diajukan');
+    }
 }

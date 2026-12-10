@@ -20,6 +20,7 @@ interface Props {
   user: User;
   onSelect: (item: PermintaanItem) => void;
   onGoToList: () => void;
+  onCreateNew?: () => void;
 }
 
 const STAT_CARDS: Array<{
@@ -37,7 +38,7 @@ const STAT_CARDS: Array<{
   { key: 'ditolak', label: 'Ditolak', color: '#991B1B', bg: '#FEE2E2' },
 ];
 
-export function DashboardScreen({ user, onSelect, onGoToList }: Props) {
+export function DashboardScreen({ user, onSelect, onGoToList, onCreateNew }: Props) {
   const [items, setItems] = useState<PermintaanItem[]>([]);
   const [counts, setCounts] = useState<Record<string, number>>({ total: 0 });
   const [loading, setLoading] = useState(true);
@@ -132,6 +133,13 @@ export function DashboardScreen({ user, onSelect, onGoToList }: Props) {
             </TouchableOpacity>
           </View>
 
+          {user.role === 'operator' && onCreateNew ? (
+            <TouchableOpacity style={styles.ctaCreate} onPress={onCreateNew}>
+              <Ionicons name="add-circle" size={20} color="#FFFFFF" />
+              <Text style={styles.ctaCreateText}>Ajukan Permintaan Baru</Text>
+            </TouchableOpacity>
+          ) : null}
+
           <View style={styles.grid}>
             {STAT_CARDS.map((card) => (
               <View key={card.key} style={styles.statCard}>
@@ -222,6 +230,17 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   refreshPillText: { color: '#1D4ED8', fontSize: 12, fontWeight: '700' },
+  ctaCreate: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#1D4ED8',
+    borderRadius: 12,
+    paddingVertical: 13,
+    elevation: 2,
+  },
+  ctaCreateText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

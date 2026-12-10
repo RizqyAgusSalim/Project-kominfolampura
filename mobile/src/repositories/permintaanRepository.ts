@@ -42,6 +42,20 @@ export const PermintaanRepository = {
     return res.data;
   },
 
+  async create(payload: {
+    judul: string;
+    jenis: string;
+    deskripsi: string;
+    target_selesai: string;
+  }): Promise<{ detail: PermintaanDetail; message: string }> {
+    const res = await apiRequest<PermintaanDetail>('/api/permintaan', {
+      method: 'POST',
+      body: payload,
+      auth: true,
+    });
+    return { detail: res.data, message: res.message };
+  },
+
   async developers(): Promise<DeveloperOption[]> {
     const res = await apiRequest<DeveloperOption[]>('/api/developers', {
       auth: true,

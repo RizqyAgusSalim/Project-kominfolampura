@@ -25,6 +25,7 @@ import { StatusChip } from '../widgets/StatusChip';
 interface Props {
   user: User;
   onSelect: (item: PermintaanItem) => void;
+  onCreateNew?: () => void;
 }
 
 const FILTER_OPTIONS: Array<{ value: StatusPermintaan | ''; label: string }> = [
@@ -37,7 +38,7 @@ const FILTER_OPTIONS: Array<{ value: StatusPermintaan | ''; label: string }> = [
   { value: 'ditolak', label: 'Ditolak' },
 ];
 
-export function PermintaanListScreen({ user, onSelect }: Props) {
+export function PermintaanListScreen({ user, onSelect, onCreateNew }: Props) {
   const [items, setItems] = useState<PermintaanItem[]>([]);
   const [statusFilter, setStatusFilter] = useState<StatusPermintaan | ''>('');
   const [page, setPage] = useState(1);
@@ -220,6 +221,13 @@ export function PermintaanListScreen({ user, onSelect }: Props) {
           )}
         />
       )}
+
+      {user.role === 'operator' && onCreateNew ? (
+        <TouchableOpacity style={styles.fab} onPress={onCreateNew} activeOpacity={0.85}>
+          <Ionicons name="add" size={22} color="#FFFFFF" />
+          <Text style={styles.fabText}>Ajukan</Text>
+        </TouchableOpacity>
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -317,4 +325,18 @@ const styles = StyleSheet.create({
   },
   devText: { fontSize: 12, color: '#1D4ED8', fontWeight: '600' },
   footerLoader: { paddingVertical: 14 },
+  fab: {
+    position: 'absolute',
+    right: 16,
+    bottom: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#1D4ED8',
+    paddingHorizontal: 18,
+    paddingVertical: 13,
+    borderRadius: 999,
+    elevation: 6,
+  },
+  fabText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
 });
