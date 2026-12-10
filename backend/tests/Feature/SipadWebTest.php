@@ -220,4 +220,26 @@ class SipadWebTest extends TestCase
             ->assertRedirect('/login')
             ->assertSessionHas('success');
     }
+
+    public function test_keamanan_xss_escaped_dan_security_headers_terpasang(): void
+    {
+        $opDinas = User::where('username', 'operator.dinas')->firstOrFail();
+
+        $this->actingAs($opDinas)->post('/permintaan', [
+            'judul' => '<script>alert(1)</script>',
+            'jenis' => JenisPermintaan::AplikasiBaru->value,
+            'deskripsi' => '<script>alert(1)</script> Deskripsi uji keamanan XSS pada input pengguna.',
+            'target_selesai' => now()->addDays(5)->toDateString(),
+        ])->assertRedirect();
+
+        $tiket = Permintaan::where('judul', '<script>alert(1)</script>')->firstOrFail();
+
+        $res = $this->actingAs($opDinas)->get("/permintaan/{$tiket->id}");
+        $res->assertOk()
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertDontSee('<script>alert(1)</script>', false)
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
+    }
 }

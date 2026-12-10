@@ -369,11 +369,11 @@
                 return;
             }
             btn.classList.add('disabled');
-            const originalHtml = btn.innerHTML;
+            const savedNodes = Array.from(btn.childNodes).map((n) => n.cloneNode(true));
             btn.textContent = 'Mengunduh...';
             setTimeout(() => {
                 btn.classList.remove('disabled');
-                btn.innerHTML = originalHtml;
+                btn.replaceChildren(...savedNodes);
             }, 2500);
         });
     });
